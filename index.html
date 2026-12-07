@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacroScoop 5 — Interactieve Studiehub & AI-Coach (p. 1 – 60)</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome voor iconen -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2pdf.js voor PDF-export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* 3D Flashcard animaties */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Vloeiende view-transitie */
+        .view-panel {
+            animation: panelSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes panelSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Subtiele typ-animatie voor de AI-coach */
+        .ai-dot {
+            animation: aiPulse 1.2s infinite ease-in-out;
+        }
+        .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+        .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes aiPulse {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Subtiele scrollbar voor chat & tabellen */
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-900 dark:bg-[#0B0F14] dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col pb-24 md:pb-8 selection:bg-teal-500/20 selection:text-teal-700 dark:selection:text-teal-300">
+
+    <!-- ===================================================================== -->
+    <!-- ZWEVENDE TOP NAVIGATIEBALK (GEEN ZIJMENU MEER!)                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 no-print">
+        <div class="max-w-7xl mx-auto rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-stone-200/80 dark:border-slate-800/80 shadow-sm px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Merk & Badge -->
+            <button onclick="navigate('dashboard')" class="flex items-center gap-3 text-left group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-microscope text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight">MacroScoop 5</span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">p. 1–60</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Natuurwetenschappen + Gratis AI-Coach</p>
+                </div>
+            </button>
+
+            <!-- Gecentreerde Pill-Navigatie (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-stone-100/90 dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/60" aria-label="Hoofdnavigatie">
+                <button data-nav="dashboard" onclick="navigate('dashboard')" class="top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-grid-2"></i><span>Overzicht</span>
+                </button>
+                <button data-nav="leerstof" onclick="navigate('leerstof')" class="top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i><span>Leerstof</span>
+                </button>
+                <button data-nav="begrippen" onclick="navigate('begrippen')" class="top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group"></i><span>Flashcards</span>
+                </button>
+                <button data-nav="toetsen" onclick="navigate('toetsen')" class="top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i><span>AI-Proeftoets</span>
+                </button>
+            </nav>
+
+            <!-- Acties Rechts -->
+            <div class="flex items-center gap-2">
+                <!-- Compacte voortgangsbadge -->
+                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="top-progress-text">0% klaar</span>
+                </div>
+
+                <!-- PDF Download -->
+                <button id="pdf-download-btn" onclick="downloadStudyPDF()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition flex items-center gap-1.5" title="Download samenvatting als PDF">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span class="hidden sm:inline">PDF</span>
+                </button>
+
+                <!-- AI Chat Drawer Knop -->
+                <button onclick="toggleAIDrawer()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-teal-600 to-emerald-600 text-white hover:opacity-95 transition shadow-sm shadow-teal-500/20 flex items-center gap-1.5" title="Open AI Studiecoach">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span class="hidden sm:inline">AI-Coach</span>
+                </button>
+
+                <!-- Thema wisselen -->
+                <button id="theme-toggle" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="Thema wisselen">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MOBIELE ONDERSTE DOCK NAVIGATIE                                       -->
+    <!-- ===================================================================== -->
+    <nav class="md:hidden fixed bottom-3 inset-x-3 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-stone-200 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 grid grid-cols-4 gap-1 no-print">
+        <button data-nav="dashboard" onclick="navigate('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold transition">
+            <i class="fa-solid fa-house text-base mb-0.5"></i><span>Start</span>
+        </button>
+        <button data-nav="leerstof" onclick="navigate('leerstof')" class="mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold transition">
+            <i class="fa-solid fa-book-open text-base mb-0.5"></i><span>Leerstof</span>
+        </button>
+        <button data-nav="begrippen" onclick="navigate('begrippen')" class="mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold transition">
+            <i class="fa-solid fa-layer-group text-base mb-0.5"></i><span>Kaarten</span>
+        </button>
+        <button data-nav="toetsen" onclick="navigate('toetsen')" class="mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold transition">
+            <i class="fa-solid fa-wand-magic-sparkles text-base mb-0.5"></i><span>AI-Toets</span>
+        </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- HOOFDINHOUD CONTAINER                                                 -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 flex-1">
+
+        <!-- ================================================================= -->
+        <!-- VIEW 1: BENTO DASHBOARD                                           -->
+        <!-- ================================================================= -->
+        <section id="view-dashboard" class="view-panel space-y-6">
+            <!-- Bovenste Bento Rij: Hero (8 kolommen) + AI Quick Card (4 kolommen) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Editorial Hero Card -->
+                <div class="lg:col-span-8 rounded-3xl bg-slate-900 dark:bg-slate-900 text-white p-6 sm:p-9 relative overflow-hidden border border-slate-800 shadow-lg flex flex-col justify-between min-h-[270px]">
+                    <!-- Decoratieve lichtgloed -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-teal-500/25 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-teal-300 mb-4">
+                            <i class="fa-solid fa-dna"></i> Examenbundel Natuurwetenschappen • p. 1 – 60
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-display font-extrabold tracking-tight leading-tight mb-3">
+                            Slimmer leren met je eigen <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-cyan-300">AI-Studiecoach</span>.
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Maak proeftoetsen waarbij een gratis AI-coach meteen uitlegt <strong>waarom</strong> een antwoord fout was, inclusief ezelsbruggetjes. Geen API-sleutel of account nodig — het werkt direct.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-wrap items-center gap-3 mt-6">
+                        <button onclick="navigate('toetsen')" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-teal-500/25 flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Start AI-Begeleide Proeftoets
+                        </button>
+                        <button onclick="navigate('leerstof', 't1h1')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition">
+                            Open Samenvatting
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Directe AI Coach & Voortgang Bento Tegel -->
+                <div class="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> AI-Coach Online
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 dark:bg-slate-800 text-slate-500 font-medium">Gratis • Geen key</span>
+                        </div>
+                        <h2 class="font-display font-bold text-lg mb-1">Stel meteen een vraag</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Twijfel je over FSH vs LH, IVF of THT vs TGT? Typ je vraag hieronder.</p>
+
+                        <form onsubmit="handleQuickDashboardAI(event)" class="mt-3 flex gap-2">
+                            <input id="dash-ai-input" type="text" placeholder="Bv. Verschil tussen THT en TGT?" class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-teal-500 text-white dark:text-slate-950 font-bold text-xs hover:opacity-90 transition shrink-0">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Voortgangsmeter -->
+                    <div class="pt-4 border-t border-stone-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                            <span class="text-slate-600 dark:text-slate-300">Oefenvoortgang (p. 1–60)</span>
+                            <span id="dash-progress-pct" class="text-teal-600 dark:text-teal-400 font-bold">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-slate-800 overflow-hidden">
+                            <div id="dash-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onderste Bento Rij: De 4 Hoofdstukken in een strak 4-koloms grid -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 class="font-display font-bold text-lg">De 4 Onderdelen (p. 1 – 60)</h2>
+                    <button onclick="navigate('begrippen')" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+                        Alle 32 begrippen bekijken <i class="fa-solid fa-arrow-right ml-0.5"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Module 1 -->
+                    <button onclick="navigate('leerstof', 't1h1')" class="text-left group p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 hover:-translate-y-0.5 transition shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-dna"></i>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-slate-800 text-slate-500">p. 8–27</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Thema 1 • H1</span>
+                            <h3 class="font-display font-bold text-base mt-0.5">Van cel tot organisme</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Geslachtskenmerken, stelsels, hormonen, menstruatiecyclus & geboorte.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold text-rose-600 dark:text-rose-400 pt-2 border-t border-stone-100 dark:border-slate-800">
+                            <span>Open hoofdstuk</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Module 2 -->
+                    <button onclick="navigate('leerstof', 't1h2')" class="text-left group p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 hover:-translate-y-0.5 transition shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-heart"></i>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-slate-800 text-slate-500">p. 28–34</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Thema 1 • H2</span>
+                            <h3 class="font-display font-bold text-base mt-0.5">Geboorteregeling</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Anticonceptie, sterilisatie, morning-afterpil, IVF, KI/IUI & abortus.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold text-violet-600 dark:text-violet-400 pt-2 border-t border-stone-100 dark:border-slate-800">
+                            <span>Open hoofdstuk</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Module 3 -->
+                    <button onclick="navigate('leerstof', 't1h3')" class="text-left group p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500 hover:-translate-y-0.5 transition shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-virus-slash"></i>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-slate-800 text-slate-500">p. 35–42</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Thema 1 • H3</span>
+                            <h3 class="font-display font-bold text-base mt-0.5">Gezondheid & Soa's</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Zwangerschapszorg, roken/alcohol, milieu, Double Dutch & soa's.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold text-sky-600 dark:text-sky-400 pt-2 border-t border-stone-100 dark:border-slate-800">
+                            <span>Open hoofdstuk</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Module 4 -->
+                    <button onclick="navigate('leerstof', 't2h1')" class="text-left group p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:-translate-y-0.5 transition shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-slate-800 text-slate-500">p. 51–60</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Thema 2 • H1.1</span>
+                            <h3 class="font-display font-bold text-base mt-0.5">Etiket & Voeding</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">10 etiketgegevens, THT vs TGT, Nutri-/Ecoscore & energetische waarde.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold text-amber-600 dark:text-amber-400 pt-2 border-t border-stone-100 dark:border-slate-800">
+                            <span>Open hoofdstuk</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 2: LEERSTOF STUDIO (HORIZONTAL SEGMENTED CHAPTER SWITCHER)   -->
+        <!-- ================================================================= -->
+        <section id="view-leerstof" class="view-panel hidden space-y-6">
+            <!-- Horizontale Hoofdstukken Pill-balk -->
+            <div class="bg-white dark:bg-slate-900 p-2 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm flex flex-wrap gap-1.5">
+                <button data-chap="t1h1" onclick="selectChapter('t1h1')" class="chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span> H1: Cel tot organisme
+                </button>
+                <button data-chap="t1h2" onclick="selectChapter('t1h2')" class="chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-violet-500"></span> H2: Geboorteregeling
+                </button>
+                <button data-chap="t1h3" onclick="selectChapter('t1h3')" class="chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span> H3: Zorg & Soa's
+                </button>
+                <button data-chap="t2h1" onclick="selectChapter('t2h1')" class="chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> T2.1: Voedingsetiket
+                </button>
+            </div>
+
+            <!-- ================= HOOFDSTUK T1H1 ================= -->
+            <div id="chap-t1h1" class="chapter-panel space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3 px-1">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Thema 1 • Hoofdstuk 1 (p. 8 – 27)</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Van cel tot organisme</h2>
+                    </div>
+                    <button onclick="openAIDrawerWithPrompt('Vat Thema 1 Hoofdstuk 1 (voortplantingsstelsels, hormonen en menstruatiecyclus) kort samen met 3 handige ezelsbruggetjes.')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles"></i> Laat AI ezelsbruggetjes maken
+                    </button>
+                </div>
+
+                <!-- 2-koloms Bento Kennisgrid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Kaart 1.1: Geslachtskenmerken & Stelsels -->
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                        <h3 class="font-display font-bold text-lg flex items-center gap-2 text-rose-600 dark:text-rose-400">
+                            <i class="fa-solid fa-venus-mars"></i> 1.1 Kenmerken & Voortplantingsstelsels
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/80 dark:border-slate-700">
+                                <strong class="text-indigo-600 dark:text-indigo-400 block mb-1">Primaire kenmerken</strong>
+                                Al vanaf de <strong>geboorte aanwezig</strong> (penis/teelballen of vagina/schaamlippen/eierstokken).
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/80 dark:border-slate-700">
+                                <strong class="text-rose-600 dark:text-rose-400 block mb-1">Secundaire kenmerken</strong>
+                                Ontwikkelen pas in de <strong>puberteit</strong> door hormonen (baardgroei, lagere stem, borstgroei, heupen).
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-xs leading-relaxed">
+                            <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 space-y-1">
+                                <h4 class="font-bold text-sky-700 dark:text-sky-300 text-sm">Mannelijk stelsel</h4>
+                                <p>• <strong>Teelballen (in balzak):</strong> maken zaadcellen & testosteron.</p>
+                                <p>• <strong>Bijballen:</strong> opslag & rijping zaadcellen. <strong>Zaadleiders:</strong> vervoer naar urinebuis.</p>
+                                <p>• <strong>Zaadblaasjes & Prostaat:</strong> voegen vocht toe (<em>zaadcellen + vocht = sperma</em>).</p>
+                                <p>• <strong>Penis (eikel, voorhuid, zwellichamen):</strong> erectie door bloedtoevoer.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50 space-y-1">
+                                <h4 class="font-bold text-rose-700 dark:text-rose-300 text-sm">Vrouwelijk stelsel</h4>
+                                <p>• <strong>Eierstokken (2):</strong> ± 500 000 onrijpe eicellen; maken oestrogeen & progesteron.</p>
+                                <p>• <strong>Eileiders (2):</strong> vervoeren eicel; <strong>hier gebeurt de bevruchting!</strong></p>
+                                <p>• <strong>Baarmoeder:</strong> gespierd orgaan met baarmoederslijmvlies & baarmoederhals.</p>
+                                <p>• <strong>Vagina, schaamlippen & clitoris:</strong> clitoris bevat zwellichamen voor opwinding.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs space-y-1">
+                            <strong class="text-amber-800 dark:text-amber-300">Interseks, Gender & Oriëntatie (p. 12–13):</strong>
+                            <p>• <strong>Interseks:</strong> zowel mannelijke als vrouwelijke geslachtskenmerken (ca. 1 op 200).</p>
+                            <p>• <strong>Genderidentiteit</strong> (psychologisch gevoel; <em>transgender</em> wijkt af van biologisch geslacht) vs. <strong>Genderexpressie</strong> (kleding/gedrag).</p>
+                            <p>• <strong>Seksuele oriëntatie:</strong> hetero-, homo-, bi- of panseksueel.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kaart 1.2: Zaadcel vs Eicel & Hormonen -->
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                        <h3 class="font-display font-bold text-lg flex items-center gap-2 text-rose-600 dark:text-rose-400">
+                            <i class="fa-solid fa-wave-square"></i> 1.2 Geslachtscellen & Hormonen
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-stone-100 dark:bg-slate-800">
+                                        <th class="p-2.5 rounded-tl-xl">Kenmerk</th>
+                                        <th class="p-2.5 text-sky-600 dark:text-sky-400">Zaadcel</th>
+                                        <th class="p-2.5 rounded-tr-xl text-rose-600 dark:text-rose-400">Eicel</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 dark:divide-slate-800">
+                                    <tr><td class="p-2 font-semibold">Grootte</td><td class="p-2">± 55 µm (heel klein)</td><td class="p-2">0,1–0,2 mm (grootste cel)</td></tr>
+                                    <tr><td class="p-2 font-semibold">Beweging</td><td class="p-2">Zweepstaart (flagel)</td><td class="p-2">Geen (via trilharen eileider)</td></tr>
+                                    <tr><td class="p-2 font-semibold">Bouw</td><td class="p-2">Kop (DNA + enzym), middenstuk (veel <strong>mitochondriën</strong>), staart.</td><td class="p-2">Celkern (DNA), <strong>veel cytoplasma + reservevoedsel</strong>, eiwitmantel.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1">
+                                <strong class="text-indigo-600 dark:text-indigo-400 block">Hypofyse (onderaan hersenen)</strong>
+                                <p>• <strong>FSH:</strong> rijping follikel/eicel & zaadcellen.</p>
+                                <p>• <strong>LH:</strong> eisprong (ovulatie) + geel lichaam.</p>
+                                <p>• Ook: groeihormoon, prolactine (melk), oxytocine (weeën).</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1">
+                                <strong class="text-rose-600 dark:text-rose-400 block">Geslachtsorganen</strong>
+                                <p>• <strong>Testosteron:</strong> mannelijke kenmerken & zaadcellen.</p>
+                                <p>• <strong>Oestrogeen:</strong> vrouwelijke kenmerken + <strong>verdikking</strong> slijmvlies.</p>
+                                <p>• <strong>Progesteron (geel lichaam):</strong> extra <strong>bloedvaten</strong> in slijmvlies.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50 text-xs space-y-1.5">
+                            <strong class="text-rose-700 dark:text-rose-300 block">Menstruatiecyclus (28 d) & Menopauze:</strong>
+                            <p><strong>Dag 1–5:</strong> menstruatie (afstoten slijmvlies). <strong>Dag 6–13:</strong> FSH & oestrogeen bouwen op. <strong>Rond dag 14:</strong> LH-piek → <strong>ovulatie</strong> (altijd <strong>14 dagen vóór</strong> volgende menstruatie; eicel leeft 24 u). <strong>Dag 15–28:</strong> geel lichaam maakt progesteron.</p>
+                            <p class="text-slate-600 dark:text-slate-300"><strong>Menopauze (45–55 j):</strong> daling oestrogeen → geen menstruatie/vruchtbaarheid meer.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Volledige breedte: Bevruchting tot Geboorte -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2 text-rose-600 dark:text-rose-400">
+                        <i class="fa-solid fa-baby"></i> 1.3 Van bevruchting tot geboorte (p. 20 – 27)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-bold">Fase 1: Bevruchting & Innesteling</span>
+                            <p>• Zaadcel bereikt <strong>begin van de eileider</strong>. Bevruchtingsmembraan sluit andere zaadcellen buiten → <strong>zygote</strong>.</p>
+                            <p>• Celdelingen: <strong>morula</strong> (16 cellen, dag 4) → <strong>blastula</strong> (dag 5) met <em>trofoblast</em> (wordt placenta) & <em>kiemschijf</em> (bevat pluripotente <strong>stamcellen</strong>).</p>
+                            <p>• <strong>Innesteling</strong> in baarmoederslijmvlies (dag 5 – 12).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Fase 2: Embryo, Foetus & Placenta</span>
+                            <p>• <strong>Embryo (week 1–8):</strong> aanleg van alle organen (zeer gevoelig voor schadelijke stoffen).</p>
+                            <p>• <strong>Foetus (week 9–40):</strong> groei; geslacht op echo vanaf 16 w; levensvatbaar vanaf 24 w; volgroeid na 40 w.</p>
+                            <p>• <strong>Placenta & navelstreng:</strong> wisselen O₂, voeding, afweerstoffen en afval uit. Let op: alcohol, nicotine en virussen kunnen erdoor!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 font-bold">Fase 3: De Geboorte (3 stappen)</span>
+                            <p><strong>1. Ontsluiting:</strong> weeën, breken vliezen, opening baarmoederhals.</p>
+                            <p><strong>2. Uitdrijving:</strong> persweeën duwen de baby naar buiten; navelstreng doorknippen.</p>
+                            <p><strong>3. Nageboorte:</strong> naweeën stoten placenta en vruchtvliezen uit.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <div id="exercises-t1h1" class="space-y-4"></div>
+            </div>
+
+            <!-- ================= HOOFDSTUK T1H2 ================= -->
+            <div id="chap-t1h2" class="chapter-panel hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3 px-1">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Thema 1 • Hoofdstuk 2 (p. 28 – 34)</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Geboorteregeling en -beperking</h2>
+                    </div>
+                    <button onclick="openAIDrawerWithPrompt('Leg mij helder het verschil uit tussen hormonale anticonceptie, niet-hormonale anticonceptie, IVF en KI/IUI.')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles"></i> Vraag AI om overzicht
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4 text-xs leading-relaxed">
+                        <h3 class="font-display font-bold text-lg text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-heart"></i> 2.1 Anticonceptie (p. 28 – 31)
+                        </h3>
+                        <div class="p-4 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/80 dark:border-violet-800/50 space-y-1.5">
+                            <h4 class="font-bold text-sm text-violet-700 dark:text-violet-300">Hormonale anticonceptie</h4>
+                            <p>Bevat oestrogeen en/of progesteron → <strong>schijnzwangerschap</strong> (3 veiligheden: 1. geen eisprong, 2. taaie slijmprop in baarmoederhals, 3. dun baarmoederslijmvlies).</p>
+                            <p><strong>Vormen:</strong> pil, prikpil, hormoonpleister, vaginale ring, implantaat/staafje, hormoonspiraal. <em>Opvolging door arts nodig (risico bloedklonters, zeker bij roken).</em></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 space-y-1.5">
+                            <h4 class="font-bold text-sm text-emerald-700 dark:text-emerald-300">Niet-hormonale anticonceptie</h4>
+                            <p>• <strong>Barrière:</strong> mannencondoom, vrouwencondoom, pessarium.</p>
+                            <p>• <strong>Koperspiraal:</strong> koper verlamt zaadcellen & belet innesteling.</p>
+                            <p>• <strong>Natuurlijk (onbetrouwbaar!):</strong> periodieke onthouding, coïtus interruptus (voorvocht bevat zaadcellen!).</p>
+                            <p>• <strong>Sterilisatie (definitief):</strong> zaadleiders man (lokale verdoving, 15 min; testosteron blijft via bloed!) of eileiders vrouw (narcose).</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+                            <strong>Noodanticonceptie (Morning-afterpil):</strong> hoge dosis hormonen om eisprong uit te stellen; zo snel mogelijk na onveilig contact innemen.
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4 text-xs leading-relaxed">
+                        <h3 class="font-display font-bold text-lg text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                            <i class="fa-solid fa-hospital-user"></i> 2.2 Vruchtbaarheidshulp & Abortus (p. 32 – 34)
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1">
+                                <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">IVF (In-vitrofertilisatie)</h4>
+                                <p>'Bevruchting in glas' (eerste proefbuisbaby: Louise Brown, 1978). 1) Hormoonstimulatie & rijpe eicellen wegnemen → 2) Bevruchting buiten het lichaam in petriplaatje → 3) Embryo terugplaatsen in baarmoeder.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-1">
+                                <h4 class="font-bold text-sm text-sky-600 dark:text-sky-400">KI / IUI & Donatie</h4>
+                                <p><strong>KI (kunstmatige inseminatie) / IUI:</strong> zaadcellen rechtstreeks in de baarmoeder inspuiten bij lagere zaadkwaliteit. Ook sperma-, eicel- of embryodonatie mogelijk.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/50 space-y-1">
+                                <h4 class="font-bold text-sm text-rose-700 dark:text-rose-300">Abortus (Belgische wetgeving)</h4>
+                                <p>Toegestaan tot <strong>12 weken na de bevruchting</strong> (14 weken zwangerschap) na een verplichte bedenktijd van 6 dagen. Daarna enkel om ernstige medische redenen.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div id="exercises-t1h2" class="space-y-4"></div>
+            </div>
+
+            <!-- ================= HOOFDSTUK T1H3 ================= -->
+            <div id="chap-t1h3" class="chapter-panel hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3 px-1">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Thema 1 • Hoofdstuk 3 (p. 35 – 42)</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Gezondheidszorg & Veilig vrijen</h2>
+                    </div>
+                    <button onclick="openAIDrawerWithPrompt('Geef me 3 korte oefenvragen over soa’s en schadelijke factoren tijdens de zwangerschap.')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles"></i> AI Mini-Quiz
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
+                    <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm space-y-2">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Voeding bij zwangerschap</span>
+                        <p><strong>Wel:</strong> gevarieerd, bladgroenten, gekookte vis, goed doorbakken mager vlees, noten, peulvruchten, yoghurt.</p>
+                        <p><strong>Niet:</strong> rauw vlees (préparé), rauwe vis/sushi, rauwe/zachte eieren, alcohol, te veel cafeïne. Te veel suiker/vet verhoogt risico op <strong>zwangerschapsdiabetes</strong>.</p>
+                    </div>
+                    <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm space-y-2">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 font-bold">Gedrag & Leefmilieu</span>
+                        <p>• <strong>Actief/passief roken:</strong> vernauwt bloedvaten placenta → minder O₂, lager geboortegewicht, astma. Bij mannen: minder & misvormde zaadcellen.</p>
+                        <p>• <strong>Alcohol & drugs:</strong> schade aan hersenen/organen.</p>
+                        <p>• <strong>Leefmilieu:</strong> röntgen-/radioactieve straling, PFOS (3M), microplastics, lood.</p>
+                    </div>
+                    <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm space-y-2">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold">Besmettingen & Veilig vrijen</span>
+                        <p>• <strong>Schadelijke infecties:</strong> toxoplasmose (rauw vlees/kattenbak), rubella (rodehond), zika, hiv.</p>
+                        <p>• <strong>Soa</strong> = seksueel overdraagbare aandoening. Enkel het <strong>condoom</strong> beschermt tegen zwangerschap én soa's.</p>
+                        <p>• <strong>Double Dutch</strong> = pil + condoom samen.</p>
+                    </div>
+                </div>
+
+                <!-- Soa Tabel -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+                    <h3 class="font-display font-bold text-lg text-sky-600 dark:text-sky-400">Overzicht belangrijkste Soa's (p. 39 – 42)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-stone-100 dark:bg-slate-800">
+                                    <th class="p-2.5 rounded-tl-xl">Soa</th>
+                                    <th class="p-2.5">Symptomen</th>
+                                    <th class="p-2.5">Opsporen</th>
+                                    <th class="p-2.5 rounded-tr-xl">Behandeling & Preventie</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 dark:divide-slate-800">
+                                <tr><td class="p-2.5 font-bold text-sky-600 dark:text-sky-400">Chlamydia</td><td class="p-2.5">Vaak geen klachten; pijn bij plassen, afscheiding. Onbehandeld: onvruchtbaarheid.</td><td class="p-2.5">Urinetest / uitstrijkje</td><td class="p-2.5">Antibiotica • Condoom</td></tr>
+                                <tr><td class="p-2.5 font-bold text-sky-600 dark:text-sky-400">Gonorroe</td><td class="p-2.5">Geelgroene afscheiding, pijn bij plassen.</td><td class="p-2.5">Urinetest / uitstrijkje</td><td class="p-2.5">Antibiotica (vaker resistent!) • Condoom</td></tr>
+                                <tr><td class="p-2.5 font-bold text-amber-600 dark:text-amber-400">Schaamluis / Schurft</td><td class="p-2.5">Hevige jeuk, rode plekjes / zichtbare luisjes.</td><td class="p-2.5">Zichtbaar op huid</td><td class="p-2.5">Crème + heet wassen • Geen textiel delen</td></tr>
+                                <tr><td class="p-2.5 font-bold text-rose-600 dark:text-rose-400">Hepatitis B / Hiv</td><td class="p-2.5">Griepachtig; Hep B tast lever aan, Hiv breekt afweersysteem af.</td><td class="p-2.5">Bloedtest</td><td class="p-2.5">Vaccin voor Hep B • Condoom</td></tr>
+                                <tr><td class="p-2.5 font-bold text-purple-600 dark:text-purple-400">Genitale wratten (HPV)</td><td class="p-2.5">Wratten; HPV kan baarmoederhalskanker veroorzaken.</td><td class="p-2.5">Zichtbaar / uitstrijkje</td><td class="p-2.5">Zalf/stikstof • Gratis <strong>HPV-vaccin</strong> (1e sec.)</td></tr>
+                                <tr><td class="p-2.5 font-bold text-rose-600 dark:text-rose-400">Syfilis</td><td class="p-2.5">Fasen: pijnloos zweertje → uitslag → aantasting organen.</td><td class="p-2.5">Bloedtest / uitstrijkje</td><td class="p-2.5">Antibiotica • Condoom</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <div id="exercises-t1h3" class="space-y-4"></div>
+            </div>
+
+            <!-- ================= HOOFDSTUK T2H1 ================= -->
+            <div id="chap-t2h1" class="chapter-panel hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3 px-1">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Thema 2 • Hoofdstuk 1.1 (p. 51 – 60)</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Voedingsetiketten, Voedingsstoffen & Energie</h2>
+                    </div>
+                    <button onclick="openAIDrawerWithPrompt('Leg THT vs TGT, Nutri-Score vs Eco-Score en bouw-/brand-/beschermende stoffen kort uit met voorbeelden.')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles"></i> Laat AI dit uitleggen
+                    </button>
+                </div>
+
+                <!-- Etiket & Houdbaarheid -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                    <h3 class="font-display font-bold text-lg text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-tag"></i> 1. De 10 verplichte etiketgegevens, THT/TGT & Scores (p. 52 – 56)
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>1. Benaming</strong><br><span class="text-slate-500">Naam product</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>2. Ingrediënten</strong><br><span class="text-slate-500">Dalende massa</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>3. Allergenen</strong><br><span class="text-slate-500">14 vetgedrukt</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>4. Voedingswaarde</strong><br><span class="text-slate-500">Per 100 g / ml</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>5. Nettohoeveelheid</strong><br><span class="text-slate-500">Zonder verpakking</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>6. Houdbaarheid</strong><br><span class="text-slate-500">THT of TGT</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>7. Bewaarvoorschrift</strong><br><span class="text-slate-500">Koel / droog</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>8. Gebruik</strong><br><span class="text-slate-500">Bereidingswijze</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>9. Fabrikant</strong><br><span class="text-slate-500">Naam & adres</span></div>
+                        <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700"><strong>10. Herkomst</strong><br><span class="text-slate-500">Land oorsprong</span></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+                            <strong class="text-emerald-700 dark:text-emerald-300 block mb-1">THT (Ten minste houdbaar tot)</strong>
+                            Kwaliteitsgarantie (droge pasta, koekjes, blik). Na die datum vaak nog eetbaar als je eerst kijkt, ruikt en proeft.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
+                            <strong class="text-rose-700 dark:text-rose-300 block mb-1">TGT (Te gebruiken tot)</strong>
+                            Uiterste veiligheidsdatum op zeer bederfelijke producten (vers vlees, vis, gesneden groenten). Na die datum <strong>niet meer eten!</strong>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 bg-stone-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-stone-200 dark:border-slate-700">
+                        <strong>Nutri-Score (A–E):</strong> vergelijkt hoe gezond producten <em>binnen dezelfde productgroep</em> zijn. &nbsp;|&nbsp; <strong>Eco-Score (A–E):</strong> toont de milieu-impact en duurzaamheid.
+                    </p>
+                </article>
+
+                <!-- Voedingsstoffen & Energetische waarde -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                    <h3 class="font-display font-bold text-lg text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-fire-flame-curved"></i> 2. Voedingsstoffen & Energetische waarde (p. 56 – 60)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 space-y-1">
+                            <strong class="text-sky-700 dark:text-sky-300 text-sm block">1. Bouwstoffen</strong>
+                            <p>Eiwitten (proteïnen), mineralen, water (en deels vetten). Zorgen voor opbouw, groei & herstel van cellen.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 space-y-1">
+                            <strong class="text-amber-700 dark:text-amber-300 text-sm block">2. Brandstoffen</strong>
+                            <p>Koolhydraten (suikers/sachariden) en vetten (lipiden). Leveren energie voor beweging en warmte.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 space-y-1">
+                            <strong class="text-emerald-700 dark:text-emerald-300 text-sm block">3. Beschermende stoffen</strong>
+                            <p>Vitaminen, mineralen & vezels. Tekort = <strong>hypovitaminose</strong> (bv. scheurbuik); teveel = <strong>hypervitaminose</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 text-xs space-y-1.5 leading-relaxed">
+                        <p>• <strong>Energetische waarde:</strong> energie per <strong>100 g of 100 ml</strong> in <strong>joule (J/kJ)</strong> of <strong>calorie (cal/kcal)</strong>.</p>
+                        <p>• <strong>Dagelijkse energiebehoefte:</strong> hangt af van <strong>leeftijd</strong>, <strong>geslacht</strong> en <strong>activiteitsgraad</strong>.</p>
+                        <p>• <strong>Onderzoek 1 (Pindanoten, p. 59–60):</strong> brandende pindanoten verwarmen 50 ml water ($\Delta \theta = \theta_{\text{eind}} - \theta_{\text{begin}}$) → bewijs dat chemische energie in voeding omgezet wordt in warmte.</p>
+                    </div>
+                </article>
+
+                <div id="exercises-t2h1" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 3: BEGRIPPEN STUDIO (SPLIT FLASHCARDS + WOORDENLIJST)        -->
+        <!-- ================================================================= -->
+        <section id="view-begrippen" class="view-panel hidden space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-3 px-1">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Vaktaal Studio (p. 1 – 60)</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Flashcards & Begrippenlijst</h2>
+                </div>
+                <select id="flashcard-filter" onchange="resetFlashcards()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm">
+                    <option value="all">Alle begrippen (32)</option>
+                    <option value="T1.1">Thema 1 • H1: Cel tot organisme</option>
+                    <option value="T1.2">Thema 1 • H2: Geboorteregeling</option>
+                    <option value="T1.3">Thema 1 • H3: Gezondheidszorg</option>
+                    <option value="T2.1">Thema 2 • H1.1: Voedingsstoffen</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Links: 3D Flashcard Deck (5 kolommen) -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">Klik op de kaart om te draaien</span>
+                        <span id="fc-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">1 / 32</span>
+                    </div>
+
+                    <div class="perspective-1000">
+                        <div id="flashcard" onclick="flipCard()" class="relative w-full h-60 cursor-pointer transition-transform duration-500 transform-style-3d">
+                            <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-900 text-white p-6 flex flex-col items-center justify-center text-center shadow-lg border border-teal-500/30">
+                                <span id="fc-badge" class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-teal-200">Thema 1 • H1</span>
+                                <p id="fc-front" class="text-2xl font-display font-extrabold tracking-tight">Hypofyse</p>
+                                <span class="absolute bottom-4 text-[11px] text-teal-200/70"><i class="fa-solid fa-rotate mr-1"></i> Klik voor betekenis</span>
+                            </div>
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-teal-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-[11px] uppercase tracking-wider font-bold text-teal-100 mb-2">Verklaring</span>
+                                <p id="fc-back" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <button onclick="prevCard()" class="flex-1 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Vorige
+                        </button>
+                        <button onclick="askAIAboutCurrentCard()" class="px-3.5 py-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 text-xs font-bold transition" title="Vraag AI om een voorbeeld">
+                            <i class="fa-solid fa-sparkles"></i> AI-voorbeeld
+                        </button>
+                        <button onclick="nextCard()" class="flex-1 py-2.5 rounded-xl bg-slate-900 dark:bg-teal-500 text-white dark:text-slate-950 hover:opacity-90 text-xs font-bold transition">
+                            Volgende <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rechts: Zoekbare Begrippenlijst (7 kolommen) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="vocab-search" oninput="filterVocabTable()" placeholder="Zoek op begrip of trefwoord (bv. placenta, THT, stamcel)..." class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm rounded-xl bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div class="overflow-y-auto max-h-[420px] custom-scroll pr-1 space-y-2" id="vocab-list-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 4: AI-BEGELEIDE PROEFTOETS ARENA (SPLIT-SCREEN!)             -->
+        <!-- ================================================================= -->
+        <section id="view-toetsen" class="view-panel hidden space-y-5">
+            <!-- Keuze-scherm -->
+            <div id="test-selector" class="space-y-5">
+                <div class="rounded-3xl bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-700 p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Live AI-Begeleiding inbegrepen
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">AI-Begeleide Proeftoetsen (p. 1 – 60)</h2>
+                        <p class="text-sm text-teal-50 mt-1">
+                            Maak de vragen één voor één met directe feedback. Is je antwoord fout? Dan legt de gratis <strong>AI-Coach</strong> meteen naast je vraag uit <em>waarom</em> het fout was en hoe je het juiste antwoord makkelijk onthoudt!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-5">
+                        <div>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 text-xs font-bold">Toets 1 • 15 vragen</span>
+                            <h3 class="font-display font-bold text-xl mt-3">Thema 1: H1 & H2</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Geslachtskenmerken, stelsels, hormonen, menstruatiecyclus, zwangerschap, anticonceptie & IVF.</p>
+                        </div>
+                        <button onclick="startGuidedTest('part1')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition shadow-sm">
+                            Start Toets 1 met AI-Coach
+                        </button>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-5">
+                        <div>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 text-xs font-bold">Toets 2 • 15 vragen</span>
+                            <h3 class="font-display font-bold text-xl mt-3">Thema 1 H3 & Thema 2</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Zwangerschapszorg, externe factoren, soa's, voedingsetiketten, THT/TGT, voedingsstoffen & energie.</p>
+                        </div>
+                        <button onclick="startGuidedTest('part2')" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition shadow-sm">
+                            Start Toets 2 met AI-Coach
+                        </button>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-slate-900 text-white border border-teal-500/40 shadow-lg flex flex-col justify-between gap-5 relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-36 h-36 bg-teal-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-bold">Eindexamen • 25 vragen</span>
+                            <h3 class="font-display font-bold text-xl mt-3">Grote Synthesetoets</h3>
+                            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">De volledige mix van pagina 1 t.e.m. 60 met continue begeleiding van de AI-Coach.</p>
+                        </div>
+                        <button onclick="startGuidedTest('all')" class="relative z-10 w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm transition shadow-md">
+                            Start Eindexamen met AI-Coach
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actieve Split-Screen Toets Arena -->
+            <div id="test-arena" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Linker Paneel: Actieve Vraag (7 kolommen) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+                    <!-- Topbalk toets -->
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-slate-800">
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="exitTest()" class="w-8 h-8 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 flex items-center justify-center text-xs transition" title="Toets verlaten">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <div>
+                                <h3 id="arena-title" class="font-display font-bold text-sm sm:text-base">Proeftoets</h3>
+                                <p id="arena-counter" class="text-[11px] text-slate-500 font-medium">Vraag 1 van 15</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="arena-score-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                Score: 0
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Voortgangsbalk vragen -->
+                    <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-slate-800 overflow-hidden">
+                        <div id="arena-progress" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Vraag & Opties Container -->
+                    <div id="arena-question-body" class="space-y-4"></div>
+
+                    <!-- Directe Feedback + Actieknoppen -->
+                    <div id="arena-feedback-box" class="hidden p-4 rounded-2xl text-xs sm:text-sm space-y-2"></div>
+
+                    <div id="arena-footer" class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button id="arena-hint-btn" onclick="askAIForHint()" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Vraag AI om een hint
+                        </button>
+                        <button id="arena-next-btn" onclick="nextTestQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-teal-500 text-white dark:text-slate-950 font-bold text-sm hover:opacity-90 transition flex items-center gap-2">
+                            <span>Volgende vraag</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rechter Paneel: Live AI-Begeleider naast de toets (5 kolommen) -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-teal-500/30 dark:border-teal-500/30 shadow-sm flex flex-col h-[540px] lg:sticky lg:top-24 overflow-hidden">
+                    <!-- AI Header -->
+                    <div class="px-5 py-3.5 bg-gradient-to-r from-slate-900 to-teal-950 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm leading-tight">AI-Toetscoach</h4>
+                                <p id="test-ai-status" class="text-[11px] text-teal-200/80 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Kijkt live met je mee
+                                </p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-teal-200">Gratis AI</span>
+                    </div>
+
+                    <!-- Chatberichten -->
+                    <div id="test-ai-messages" class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll bg-stone-50/50 dark:bg-slate-950/30 text-xs sm:text-sm"></div>
+
+                    <!-- Vervolgvraag invoerveld -->
+                    <form onsubmit="handleTestAIChatSubmit(event)" class="p-3 bg-white dark:bg-slate-900 border-t border-stone-200 dark:border-slate-800 flex gap-2">
+                        <input id="test-ai-input" type="text" placeholder="Stel een vervolgvraag over deze oefening..." class="flex-1 min-w-0 px-3.5 py-2.5 text-xs rounded-xl bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition shrink-0">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ZWEVENDE ALGEMENE AI STUDIECOACH DRAWER (OVERAL TOEGANKELIJK)         -->
+    <!-- ===================================================================== -->
+    <div id="ai-drawer-backdrop" onclick="toggleAIDrawer(false)" class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="ai-drawer" class="fixed top-3 bottom-3 right-3 w-[calc(100%-1.5rem)] max-w-md z-50 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 shadow-2xl transform translate-x-[115%] transition-transform duration-300 ease-out flex flex-col overflow-hidden no-print">
+        <div class="px-5 py-4 bg-gradient-to-r from-slate-900 via-teal-950 to-emerald-950 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm">MacroScoop 5 AI-Coach</h3>
+                    <p class="text-[11px] text-teal-200/80">Gratis open AI • Geen API-key nodig</p>
+                </div>
+            </div>
+            <button onclick="toggleAIDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Snelle voorbeeldprompts -->
+        <div class="px-4 py-2.5 bg-stone-50 dark:bg-slate-800/60 border-b border-stone-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto custom-scroll">
+            <button onclick="sendDrawerPrompt('Leg het verschil tussen THT en TGT simpel uit.')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-[11px] font-medium hover:border-teal-500 transition">THT vs TGT</button>
+            <button onclick="sendDrawerPrompt('Hoe werkt de menstruatiecyclus met FSH, LH, oestrogeen en progesteron?')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-[11px] font-medium hover:border-teal-500 transition">Menstruatiecyclus</button>
+            <button onclick="sendDrawerPrompt('Wat is het verschil tussen IVF en KI/IUI?')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-[11px] font-medium hover:border-teal-500 transition">IVF vs KI</button>
+            <button onclick="sendDrawerPrompt('Overhoor mij met 1 korte vraag uit MacroScoop 5!')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-[11px] font-medium hover:border-teal-500 transition">Overhoor mij</button>
+        </div>
+
+        <div id="drawer-messages" class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 leading-relaxed">
+                Hoi! Ik ben jouw gratis <strong>MacroScoop 5 AI-Coach</strong>. Stel me eender welke vraag over Thema 1 (voortplanting, hormonen, anticonceptie, soa's) of Thema 2 p. 51–60 (etiketten, voedingsstoffen, energie). Waar kan ik je mee helpen?
+            </div>
+        </div>
+
+        <form onsubmit="handleDrawerSubmit(event)" class="p-3 border-t border-stone-200 dark:border-slate-800 flex gap-2 bg-white dark:bg-slate-900">
+            <input id="drawer-input" type="text" placeholder="Typ je vraag over de leerstof..." class="flex-1 min-w-0 px-3.5 py-2.5 text-xs rounded-xl bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition shrink-0">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Custom Toast Melding (vervangt alert) -->
+    <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Melding</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGICA, GRATIS ZERO-KEY AI ENGINE & LEERSTOFDATA           -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 1. GRATIS, KEYLESS AI ENGINE (MET AUTOMATISCHE FAILOVER + OFFLINE BACKUP)
+        // =========================================================================
+        const SYSTEM_TUTOR_PROMPT = `Je bent een vriendelijke, duidelijke Belgische leerkracht Natuurwetenschappen (5e middelbaar, handboek MacroScoop 5, pagina 1 tot 60).
+Leerstof:
+- Thema 1 H1: primaire/secundaire geslachtskenmerken, mannelijk/vrouwelijk voortplantingsstelsel, zaadcel vs eicel, interseks/gender/oriëntatie, hormonen (hypofyse: FSH, LH, prolactine, oxytocine; testosteron, oestrogeen, progesteron), menstruatiecyclus (28 dagen, ovulatie 14 dagen vóór volgende menstruatie), menopauze, bevruchting in eileider, zygote->morula->blastula->embryo (w1-8)->foetus (w9-40), stamcellen, placenta, geboorte (ontsluiting, uitdrijving, nageboorte).
+- Thema 1 H2: hormonale vs niet-hormonale anticonceptie, sterilisatie, morning-afterpil, IVF, KI/IUI, donatie, abortus (België tot 12 weken na bevruchting).
+- Thema 1 H3: voeding bij zwangerschap, zwangerschapsdiabetes, actief/passief roken, alcohol, leefmilieu (straling, PFOS, microplastics), besmettingen (toxoplasmose, rubella, zika, hiv), Double Dutch, soa's (chlamydia, gonorroe, schaamluis/schurft, hepatitis B, hiv, HPV, syfilis).
+- Thema 2 H1.1 (p. 51-60): 10 verplichte etiketgegevens, THT vs TGT, Nutri-Score vs Eco-Score, bouwstoffen (eiwitten/mineralen/water), brandstoffen (koolhydraten/vetten), beschermende stoffen (vitaminen/mineralen/vezels), hypo-/hypervitaminose, energetische waarde (kJ/kcal per 100g/ml), dagelijkse energiebehoefte, verbranding pindanoten.
+
+Regels voor je antwoord:
+- Antwoord ALTIJD in helder, vlot Nederlands.
+- Houd je uitleg bondig (max. 4-6 zinnen) en gebruik korte alinea's of bulletpoints.
+- Als een leerling een fout antwoord koos op een toetsvraag: leg eerst vriendelijk uit waarom dat gekozen antwoord niet klopt, leg daarna duidelijk uit waarom het juiste antwoord wel klopt, en sluit af met een kort ezelsbruggetje.`;
+
+        // Helper met timeout voor fetch zodat een trage/geblokkeerde server meteen doorschakelt
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 9500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { ...options, signal: controller.signal });
+                return res;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        /**
+         * Roept gratis openbare AI-modellen aan zonder API-sleutel.
+         * Probeert achtereenvolgens Pollinations OpenAI-endpoint, Pollinations GET,
+         * Pollinations Gen en LLM7 anonymous endpoint. Valt bij netwerkblokkade
+         * naadloos terug op een slimme lokale leerstof-uitleg.
+         */
+        async function askFreeAI(messages, fallbackInfo = null) {
+            const fullMessages = [
+                { role: 'system', content: SYSTEM_TUTOR_PROMPT },
+                ...messages
+            ];
+
+            // --- TIER 1: Pollinations OpenAI-compatible POST (zero-key, snel) ---
+            try {
+                const res = await fetchWithTimeout('https://text.pollinations.ai/openai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'openai-fast',
+                        messages: fullMessages,
+                        temperature: 0.6,
+                        private: true
+                    })
+                }, 9000);
+                if (res.ok) {
+                    const data = await res.json();
+                    const text = data?.choices?.[0]?.message?.content?.trim();
+                    if (text && text.length > 10) return { text, provider: 'Pollinations AI' };
+                }
+            } catch (e) { /* schakel geruisloos door naar Tier 2 */ }
+
+            // --- TIER 2: Pollinations CORS-vriendelijke GET (zero-key) ---
+            try {
+                const lastUserMsg = messages[messages.length - 1]?.content || '';
+                const seed = Math.floor(Math.random() * 999999);
+                const url = `https://text.pollinations.ai/${encodeURIComponent(lastUserMsg)}?model=openai&seed=${seed}&system=${encodeURIComponent(SYSTEM_TUTOR_PROMPT)}`;
+                const res = await fetchWithTimeout(url, { method: 'GET' }, 9000);
+                if (res.ok) {
+                    const text = (await res.text()).trim();
+                    if (text && text.length > 10 && !text.startsWith('<!DOCTYPE')) {
+                        return { text, provider: 'Pollinations Direct' };
+                    }
+                }
+            } catch (e) { /* schakel door naar Tier 3 */ }
+
+            // --- TIER 3: LLM7 OpenAI-compatible anonymous ("unused" key) ---
+            try {
+                const res = await fetchWithTimeout('https://api.llm7.io/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer unused'
+                    },
+                    body: JSON.stringify({
+                        model: 'default',
+                        messages: fullMessages,
+                        temperature: 0.6
+                    })
+                }, 9000);
+                if (res.ok) {
+                    const data = await res.json();
+                    const text = data?.choices?.[0]?.message?.content?.trim();
+                    if (text && text.length > 10) return { text, provider: 'LLM7 Open AI' };
+                }
+            } catch (e) { /* schakel door naar Tier 4 */ }
+
+            // --- TIER 4: Slimme Offline MacroScoop-5 Fallback (nooit een crash!) ---
+            return {
+                text: buildSmartLocalExplanation(messages[messages.length - 1]?.content || '', fallbackInfo),
+                provider: 'Lokale Studiecoach'
+            };
+        }
+
+        // Genereert een behulpzame, vakinhoudelijke uitleg als de gebruiker offline is of alle gratis endpoints druk zijn
+        function buildSmartLocalExplanation(userPrompt, info) {
+            if (info && info.type === 'wrong_answer') {
+                return `Geen probleem dat je **"${info.chosen}"** koos — dat is een veelgemaakte vergissing!\n\nHet juiste antwoord is **"${info.correct}"**. ${info.exp}\n\n**Tip om te onthouden:** Koppel het kernwoord uit de vraag rechtstreeks aan *${info.correct}* en herlees het bijhorende kader in de samenvatting.`;
+            }
+            if (info && info.type === 'hint') {
+                return `**Hint:** Kijk goed naar de kernbegrippen in de vraag en sluit eerst de opties uit die over een ander thema gaan. Denk aan de definitie uit MacroScoop 5!`;
+            }
+            // Zoek in de lokale begrippenlijst naar een match
+            const q = userPrompt.toLowerCase();
+            const hits = vocabData.filter(v =>
+                q.includes(v.term.toLowerCase().split(' ')[0]) ||
+                v.term.toLowerCase().includes(q) ||
+                v.def.toLowerCase().includes(q)
+            ).slice(0, 2);
+
+            if (hits.length > 0) {
+                return hits.map(h => `**${h.term}** (${h.cat}):\n${h.def}`).join('\n\n');
+            }
+            return `De gratis online AI-server is heel even druk bezet, maar ik help je graag verder! Gebruik de zoekbalk bij **Flashcards** of open het tabblad **Leerstof** om dit begrip uit MacroScoop 5 (p. 1–60) meteen op te zoeken, of probeer je vraag over een paar seconden opnieuw.`;
+        }
+
+        // Veilige mini-markdown formatter voor AI-antwoorden (voorkomt XSS)
+        function formatAIText(raw) {
+            const escaped = raw
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            return escaped
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold">$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
+                .replace(/\n\n/g, '</p><p class="mt-2">')
+                .replace(/\n/g, '<br>');
+        }
+
+        // =========================================================================
+        // 2. NAVIGATIE, THEMA, VOORTGANG & TOAST
+        // =========================================================================
+        let completedExercises = JSON.parse(localStorage.getItem('ms5_p60_completed') || '{}');
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'success'
+                ? 'fa-solid fa-circle-check text-emerald-400'
+                : 'fa-solid fa-circle-info text-teal-400';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        function navigate(viewId, subChapter = null) {
+            document.querySelectorAll('.view-panel').forEach(v => v.classList.add('hidden'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.remove('hidden');
+
+            // Update desktop top nav
+            document.querySelectorAll('.top-nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === viewId;
+                btn.className = active
+                    ? 'top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 shadow-sm'
+                    : 'top-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            });
+
+            // Update mobiele onderste dock
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === viewId;
+                btn.className = active
+                    ? 'mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition bg-teal-500/15 text-teal-700 dark:text-teal-300'
+                    : 'mob-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold transition text-slate-500 dark:text-slate-400';
+            });
+
+            if (viewId === 'leerstof' && subChapter) {
+                selectChapter(subChapter);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectChapter(chapId) {
+            document.querySelectorAll('.chapter-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById('chap-' + chapId);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.chap-btn').forEach(btn => {
+                const active = btn.dataset.chap === chapId;
+                btn.className = active
+                    ? 'chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950 shadow-sm'
+                    : 'chap-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800';
+            });
+        }
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        if (localStorage.getItem('ms5_theme') === 'dark' || (!localStorage.getItem('ms5_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('ms5_theme', isDark ? 'dark' : 'light');
+            themeIcon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+        });
+
+        // =========================================================================
+        // 3. ZWEVENDE AI STUDIECOACH DRAWER
+        // =========================================================================
+        let drawerHistory = [];
+        let isDrawerOpen = false;
+
+        function toggleAIDrawer(forceState = null) {
+            const drawer = document.getElementById('ai-drawer');
+            const backdrop = document.getElementById('ai-drawer-backdrop');
+            isDrawerOpen = forceState !== null ? forceState : !isDrawerOpen;
+            if (isDrawerOpen) {
+                drawer.classList.remove('translate-x-[115%]');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => document.getElementById('drawer-input').focus(), 250);
+            } else {
+                drawer.classList.add('translate-x-[115%]');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function openAIDrawerWithPrompt(promptText) {
+            toggleAIDrawer(true);
+            sendDrawerPrompt(promptText);
+        }
+
+        function handleQuickDashboardAI(e) {
+            e.preventDefault();
+            const inp = document.getElementById('dash-ai-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+            openAIDrawerWithPrompt(text);
+        }
+
+        function handleDrawerSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('drawer-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+            sendDrawerPrompt(text);
+        }
+
+        async function sendDrawerPrompt(text) {
+            const box = document.getElementById('drawer-messages');
+            // Gebruikersbericht
+            const userBubble = document.createElement('div');
+            userBubble.className = 'ml-8 p-3 rounded-2xl rounded-br-sm bg-teal-600 text-white font-medium leading-relaxed';
+            userBubble.textContent = text;
+            box.appendChild(userBubble);
+
+            // Typ-indicator
+            const loadingBubble = document.createElement('div');
+            loadingBubble.className = 'mr-8 p-3.5 rounded-2xl rounded-bl-sm bg-stone-100 dark:bg-slate-800 flex items-center gap-1.5 w-fit';
+            loadingBubble.innerHTML = '<span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span><span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span><span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span>';
+            box.appendChild(loadingBubble);
+            box.scrollTop = box.scrollHeight;
+
+            drawerHistory.push({ role: 'user', content: text });
+            const recent = drawerHistory.slice(-8);
+
+            const reply = await askFreeAI(recent);
+            drawerHistory.push({ role: 'assistant', content: reply.text });
+
+            loadingBubble.remove();
+            const aiBubble = document.createElement('div');
+            aiBubble.className = 'mr-6 p-3.5 rounded-2xl rounded-bl-sm bg-stone-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 leading-relaxed space-y-1.5';
+            aiBubble.innerHTML = `<p>${formatAIText(reply.text)}</p><div class="text-[10px] text-slate-400 pt-1"><i class="fa-solid fa-sparkles text-teal-500 mr-1"></i>${reply.provider}</div>`;
+            box.appendChild(aiBubble);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // =========================================================================
+        // 4. INTERACTIEVE INVULOEFENINGEN PER HOOFDSTUK (MET AI-UITLEG KNOP)
+        // =========================================================================
+        const chapterExercises = {
+            t1h1: [
+                {
+                    id: 't1h1_ex1',
+                    title: 'Oefening 1A: Voortplantingsstelsels, Cellen & Hormonen',
+                    desc: 'Vul het ontbrekende kernbegrip in.',
+                    items: [
+                        { q: '1. De hormoonklier onderaan de hersenen die o.a. FSH en LH produceert, heet de ______.', a: ['hypofyse'], exp: 'De hypofyse vormt de schakel tussen zenuwstelsel en hormoonstelsel.' },
+                        { q: '2. In het middenstuk (de hals) van een zaadcel zitten veel ______ die zorgen voor energie.', a: ['mitochondriën', 'mitochondrien'], exp: 'Mitochondriën zijn de energiefabriekjes van de cel.' },
+                        { q: '3. De bevruchting van de eicel door een zaadcel vindt plaats in het begin van de ______.', a: ['eileider'], exp: 'Na de ovulatie komt de eicel in de eileider terecht, waar ze bevrucht kan worden.' },
+                        { q: '4. Het vrouwelijke orgaan dat net als de penis opgebouwd is uit zwellichamen, is de ______.', a: ['clitoris'], exp: 'Bij seksuele opwinding vullen de zwellichamen van de clitoris zich met bloed.' },
+                        { q: '5. Een vrouw heeft een regelmatige cyclus van 33 dagen. Haar volgende menstruatie start op 21 december, dus haar eisprong was op ______ december.', a: ['7'], exp: 'De eisprong vindt altijd 14 dagen vóór de volgende menstruatie plaats (21 - 14 = 7 december).' }
+                    ]
+                },
+                {
+                    id: 't1h1_ex2',
+                    title: 'Oefening 1B: Ontwikkeling, Placenta & Geboorte',
+                    desc: 'Vul het juiste begrip in.',
+                    items: [
+                        { q: '1. De eerste 8 weken van de zwangerschap, waarin alle organen aangelegd worden, noem je de ______ ontwikkeling.', a: ['embryonale'], exp: 'Tot week 8 spreken we van een embryo (embryonale ontwikkeling), daarna van een foetus.' },
+                        { q: '2. Cellen zonder specifieke functie die zich nog tot verschillende celtypes kunnen ontwikkelen, zijn ______.', a: ['stamcellen'], exp: 'Stamcellen zitten o.a. in de blastula en in het beenmerg.' },
+                        { q: '3. Tijdens de laatste fase van de geboorte, de ______, worden placenta en vruchtvliezen naar buiten geperst.', a: ['nageboorte'], exp: 'De drie fasen zijn: 1. ontsluiting, 2. uitdrijving, 3. nageboorte.' },
+                        { q: '4. De buitenste cellaag van de blastula die later de placenta vormt, heet de ______.', a: ['trofoblast', 'trophoblast'], exp: 'De trofoblast groeit in het baarmoederslijmvlies en vormt de moederkoek.' }
+                    ]
+                }
+            ],
+            t1h2: [
+                {
+                    id: 't1h2_ex1',
+                    title: 'Oefening 2A: Anticonceptie & Zwangerschapshulp',
+                    desc: 'Vul het juiste begrip in.',
+                    items: [
+                        { q: '1. Bij ______ worden een eicel en zaadcel buiten het lichaam in een schaaltje samengebracht en bevrucht.', a: ['ivf', 'in-vitrofertilisatie', 'in vitro fertilisatie'], exp: 'IVF betekent letterlijk "bevruchting in glas".' },
+                        { q: '2. Bij ______ (afkorting) worden zaadcellen rechtstreeks in de baarmoeder van de vrouw ingebracht.', a: ['ki', 'iui'], exp: 'KI = kunstmatige inseminatie; IUI = intra-uteriene inseminatie.' },
+                        { q: '3. Een koperspiraal en een mannencondoom behoren tot de ______ anticonceptie.', a: ['niet-hormonale', 'niet hormonale'], exp: 'Ze werken zonder hormonen (via koper of als fysieke barrière).' },
+                        { q: '4. In België is een abortus op verzoek wettelijk toegestaan tot ______ weken na de bevruchting.', a: ['12', 'twaalf'], exp: 'Tot 12 weken na de bevruchting (14 weken zwangerschap) na bedenktijd.' }
+                    ]
+                }
+            ],
+            t1h3: [
+                {
+                    id: 't1h3_ex1',
+                    title: 'Oefening 3A: Zwangerschapszorg & Soa\'s',
+                    desc: 'Vul het juiste antwoord in.',
+                    items: [
+                        { q: '1. De combinatie van de pil (tegen zwangerschap) en het condoom (tegen soa\'s) heet ______.', a: ['double dutch'], exp: 'Double Dutch biedt een dubbele bescherming.' },
+                        { q: '2. Het letterwoord ______ staat voor seksueel overdraagbare aandoening.', a: ['soa'], exp: 'Soa = seksueel overdraagbare aandoening.' },
+                        { q: '3. Het vaccin tegen baarmoederhalskanker (1e jaar secundair) beschermt tegen het ______-virus.', a: ['hpv'], exp: 'HPV = humaan papillomavirus.' },
+                        { q: '4. Rauw vlees (zoals préparé) en kattenontlasting kunnen tijdens de zwangerschap een besmetting met ______ veroorzaken.', a: ['toxoplasmose'], exp: 'Toxoplasmose is een parasitaire infectie die schadelijk is voor de foetus.' }
+                    ]
+                }
+            ],
+            t2h1: [
+                {
+                    id: 't2h1_ex1',
+                    title: 'Oefening 4A: Etiketten, Voedingsstoffen & Energie (p. 51–60)',
+                    desc: 'Vul het juiste begrip in.',
+                    items: [
+                        { q: '1. Op zeer bederfelijke producten zoals vers vlees staat een ______-datum ("te gebruiken tot").', a: ['tgt'], exp: 'TGT = te gebruiken tot (uiterste veiligheidsdatum).' },
+                        { q: '2. Een tekort aan een bepaalde vitamine noem je ______.', a: ['hypovitaminose'], exp: 'Hypo = te weinig; hypervitaminose = te veel.' },
+                        { q: '3. Suikers (koolhydraten) en vetten behoren tot de groep van de ______ omdat ze energie leveren.', a: ['brandstoffen'], exp: 'Brandstoffen leveren energie; bouwstoffen bouwen cellen op.' },
+                        { q: '4. De hoeveelheid energie die 100 g of 100 ml van een voedingsmiddel levert, is de ______ waarde.', a: ['energetische'], exp: 'De energetische waarde wordt uitgedrukt in kJ of kcal.' },
+                        { q: '5. De ______ vergelijkt hoe gezond producten zijn binnen eenzelfde productgroep (A t.e.m. E).', a: ['nutriscore', 'nutri-score'], exp: 'Nutri-Score beoordeelt gezondheid binnen dezelfde categorie; Eco-Score meet duurzaamheid.' }
+                    ]
+                }
+            ]
+        };
+
+        function renderExercisesForChapter(key) {
+            const container = document.getElementById('exercises-' + key);
+            if (!container) return;
+            const groups = chapterExercises[key];
+            container.innerHTML = groups.map(group => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-teal-500/25 p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Oefenblok</span>
+                            <h3 class="font-display font-bold text-base sm:text-lg">${group.title}</h3>
+                            <p class="text-xs text-slate-500">${group.desc}</p>
+                        </div>
+                        <span id="score-${group.id}" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-slate-800">Nog niet gecontroleerd</span>
+                    </div>
+                    <div class="space-y-3">
+                        ${group.items.map((item, idx) => `
+                            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200/80 dark:border-slate-800 text-xs sm:text-sm">
+                                <div class="leading-relaxed">${item.q.replace('______', `<input type="text" data-group="${group.id}" data-item="${idx}" class="inline-block w-36 sm:w-44 px-2.5 py-1 mx-1 text-xs sm:text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 font-semibold" placeholder="typ antwoord...">`)}</div>
+                                <div id="fb-${group.id}-${idx}" class="hidden mt-2 text-xs p-2.5 rounded-xl"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button onclick="checkExerciseGroup('${key}', '${group.id}')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-check mr-1"></i> Controleer
+                        </button>
+                        <button onclick="resetExerciseGroup('${group.id}')" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                            Opnieuw
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkExerciseGroup(key, groupId) {
+            const group = chapterExercises[key].find(g => g.id === groupId);
+            let correctCount = 0;
+
+            group.items.forEach((item, idx) => {
+                const inp = document.querySelector(`input[data-group="${groupId}"][data-item="${idx}"]`);
+                const fbEl = document.getElementById(`fb-${groupId}-${idx}`);
+                const userVal = inp.value.trim();
+                const isCorrect = item.a.some(ans => ans.toLowerCase() === userVal.toLowerCase());
+
+                fbEl.classList.remove('hidden');
+                if (isCorrect) {
+                    correctCount++;
+                    inp.classList.remove('border-rose-500');
+                    inp.classList.add('border-emerald-500');
+                    fbEl.className = 'mt-2 text-xs p-2.5 rounded-xl bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200';
+                    fbEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Juist!</strong> ${item.exp}`;
+                } else {
+                    inp.classList.remove('border-emerald-500');
+                    inp.classList.add('border-rose-500');
+                    fbEl.className = 'mt-2 text-xs p-2.5 rounded-xl bg-rose-100/80 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200 flex flex-wrap items-center justify-between gap-2';
+                    const safePrompt = `Bij de invulvraag "${item.q}" vulde ik "${userVal || 'niets'}" in, maar het juiste antwoord is "${item.a[0]}". Leg me kort uit waarom!`.replace(/'/g, "\\'");
+                    fbEl.innerHTML = `
+                        <span><i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Juist: ${item.a[0]}</strong> — ${item.exp}</span>
+                        <button onclick="openAIDrawerWithPrompt('${safePrompt}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 font-bold text-[11px] shadow-xs hover:opacity-90">
+                            <i class="fa-solid fa-sparkles mr-1"></i> Vraag AI-uitleg
+                        </button>
+                    `;
+                }
+            });
+
+            const scoreBadge = document.getElementById(`score-${groupId}`);
+            scoreBadge.textContent = `Score: ${correctCount} / ${group.items.length}`;
+            scoreBadge.className = correctCount === group.items.length
+                ? 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
+                : 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200';
+
+            if (correctCount === group.items.length) {
+                completedExercises[groupId] = true;
+                localStorage.setItem('ms5_p60_completed', JSON.stringify(completedExercises));
+                updateProgressUI();
+                showToast('Top! Oefening volledig juist!');
+            }
+        }
+
+        function resetExerciseGroup(groupId) {
+            document.querySelectorAll(`input[data-group="${groupId}"]`).forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('border-emerald-500', 'border-rose-500');
+            });
+            document.querySelectorAll(`[id^="fb-${groupId}-"]`).forEach(el => el.classList.add('hidden'));
+            const scoreBadge = document.getElementById(`score-${groupId}`);
+            scoreBadge.textContent = 'Nog niet gecontroleerd';
+            scoreBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-slate-800';
+        }
+
+        // =========================================================================
+        // 5. BEGRIPPENLIJST & FLASHCARDS (32 KERNBEGRIPPEN p. 1 - 60)
+        // =========================================================================
+        const vocabData = [
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Primaire geslachtskenmerken', def: 'Geslachtskenmerken die al vanaf de geboorte aanwezig zijn, zoals de penis en teelballen of de vagina en eierstokken.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Secundaire geslachtskenmerken', def: 'Lichamelijke kenmerken die zich pas ontwikkelen in de puberteit onder invloed van geslachtshormonen (bv. baardgroei, borstontwikkeling).' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Clitoris', def: 'Gevoelig deel van het vrouwelijk geslachtsorgaan met zwellichamen, clitoriseikel en clitorishoed.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Flagel', def: 'Zweepstaart van een zaadcel die zorgt voor de slingerende beweging richting eicel.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Mitochondriën', def: 'Celorganellen (veel aanwezig in het middenstuk van de zaadcel) die zorgen voor de energie.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Genderidentiteit', def: 'Het psychologisch geslacht: het gevoel man, vrouw, beide of geen van beide te zijn.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Transgender', def: 'Een genderidentiteit hebben die verschilt van het biologische geboortegeslacht.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Interseks', def: 'Variatie in geslachtskenmerken waarbij een persoon zowel mannelijke als vrouwelijke kenmerken heeft.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Hormoon', def: 'Stof die door een hormoonklier wordt afgescheiden aan het bloed en een bepaald effect veroorzaakt in doelorganen.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Hypofyse', def: 'Hormoonklier onderaan de hersenen die o.a. groeihormoon, FSH, LH, prolactine en oxytocine aanmaakt.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Ovulatie (eisprong)', def: 'Het vrijkomen van een rijpe eicel uit de follikel in de eierstok, ongeveer 14 dagen vóór de volgende menstruatie.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Menopauze', def: 'Overgang: levensfase rond 45–55 jaar waarin de eierstokken stoppen met hormoonproductie en de vrouw niet meer menstrueert.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Stamcel', def: 'Een niet-gespecialiseerde cel zonder specifieke functie die zich kan ontwikkelen tot verschillende gespecialiseerde celtypes.' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Embryonale ontwikkeling', def: 'Ontwikkeling van het ongeboren kind gedurende de eerste 8 weken van de zwangerschap (aanleg van alle organen).' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Foetale groei', def: 'Ontwikkeling van het ongeboren kind vanaf de 9de week tot aan de geboorte (groei en werking van de organen).' },
+            { code: 'T1.1', cat: 'Thema 1 • H1', term: 'Placenta (moederkoek)', def: 'Uitwisselingsorgaan dat zorgt voor aanvoer van voedingsstoffen, zuurstof en afweerstoffen en afvoer van afvalstoffen.' },
+            { code: 'T1.2', cat: 'Thema 1 • H2', term: 'Anticonceptie', def: 'Methoden of middelen (hormonaal of niet-hormonaal) om een ongewenste zwangerschap te voorkomen.' },
+            { code: 'T1.2', cat: 'Thema 1 • H2', term: 'Sterilisatie', def: 'Definitieve medische ingreep waarbij de zaadleiders bij de man of de eileiders bij de vrouw onderbroken worden.' },
+            { code: 'T1.2', cat: 'Thema 1 • H2', term: 'IVF (in-vitrofertilisatie)', def: 'Vruchtbaarheidsbehandeling waarbij de eicel buiten het lichaam in een schaaltje bevrucht wordt en het embryo teruggeplaatst wordt.' },
+            { code: 'T1.2', cat: 'Thema 1 • H2', term: 'KI / IUI', def: 'Kunstmatige inseminatie / intra-uteriene inseminatie: zaadcellen worden kunstmatig in de baarmoeder gebracht.' },
+            { code: 'T1.2', cat: 'Thema 1 • H2', term: 'Abortus', def: 'Het medisch afbreken van een ongewenste zwangerschap (in België wettelijk mogelijk tot 12 weken na de bevruchting).' },
+            { code: 'T1.3', cat: 'Thema 1 • H3', term: 'Zwangerschapsdiabetes', def: 'Suikerziekte die optreedt tijdens de zwangerschap bij een vrouw die daarvoor niet diabetisch was.' },
+            { code: 'T1.3', cat: 'Thema 1 • H3', term: 'Passief roken', def: 'Het ongewild inademen van tabaksrook uit de omgeving; zeer schadelijk voor vruchtbaarheid en ongeboren baby.' },
+            { code: 'T1.3', cat: 'Thema 1 • H3', term: 'Soa', def: 'Seksueel overdraagbare aandoening (bv. chlamydia, gonorroe, syfilis, hiv, HPV, hepatitis B).' },
+            { code: 'T1.3', cat: 'Thema 1 • H3', term: 'Double Dutch', def: 'Dubbele bescherming tijdens het vrijen door zowel de anticonceptiepil als een condoom te gebruiken.' },
+            { code: 'T1.3', cat: 'Thema 1 • H3', term: 'HPV-vaccinatie', def: 'Gratis vaccin in het 1e jaar secundair tegen het humaan papillomavirus (beschermt tegen baarmoederhalskanker en genitale wratten).' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'Voedingsmiddelen vs. Voedingsstoffen', def: 'Voedingsmiddelen zijn alles wat we eten/drinken; voedingsstoffen zijn de bruikbare chemische bouw-, brand- en beschermende stoffen erin.' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'THT (ten minste houdbaar tot)', def: 'Kwaliteitsdatum: na deze datum is het product vaak nog eetbaar als je eerst kijkt, ruikt en proeft.' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'TGT (te gebruiken tot)', def: 'Uiterste veiligheidsdatum op zeer bederfelijke producten (vlees/vis); na deze datum niet meer opeten!' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'Nutri-Score & Eco-Score', def: 'Kleurencodes (A–E): Nutri-Score vergelijkt hoe gezond producten binnen dezelfde groep zijn; Eco-Score toont milieuvriendelijkheid.' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'Energetische waarde', def: 'De hoeveelheid energie die 100 g of 100 ml van een voedingsmiddel levert, uitgedrukt in joule (J/kJ) of calorie (cal/kcal).' },
+            { code: 'T2.1', cat: 'Thema 2 • H1.1', term: 'Hypo- en hypervitaminose', def: 'Hypovitaminose = ziekte door een tekort aan een vitamine (bv. scheurbuik); hypervitaminose = vergiftiging door een teveel.' }
+        ];
+
+        let filteredFlashcards = [...vocabData];
+        let fcIndex = 0;
+
+        function resetFlashcards() {
+            const code = document.getElementById('flashcard-filter').value;
+            filteredFlashcards = code === 'all' ? [...vocabData] : vocabData.filter(v => v.code === code);
+            fcIndex = 0;
+            document.getElementById('flashcard').classList.remove('rotate-y-180');
+            updateFlashcardUI();
+        }
+
+        function updateFlashcardUI() {
+            const item = filteredFlashcards[fcIndex];
+            document.getElementById('fc-badge').textContent = item.cat;
+            document.getElementById('fc-front').textContent = item.term;
+            document.getElementById('fc-back').textContent = item.def;
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${filteredFlashcards.length}`;
+        }
+
+        function flipCard() { document.getElementById('flashcard').classList.toggle('rotate-y-180'); }
+        function nextCard() {
+            document.getElementById('flashcard').classList.remove('rotate-y-180');
+            setTimeout(() => { fcIndex = (fcIndex + 1) % filteredFlashcards.length; updateFlashcardUI(); }, 150);
+        }
+        function prevCard() {
+            document.getElementById('flashcard').classList.remove('rotate-y-180');
+            setTimeout(() => { fcIndex = (fcIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length; updateFlashcardUI(); }, 150);
+        }
+        function askAIAboutCurrentCard() {
+            const item = filteredFlashcards[fcIndex];
+            openAIDrawerWithPrompt(`Geef een duidelijk dagelijks voorbeeld en ezelsbruggetje voor het begrip "${item.term}" uit MacroScoop 5.`);
+        }
+
+        function filterVocabTable() {
+            const query = document.getElementById('vocab-search').value.toLowerCase();
+            const container = document.getElementById('vocab-list-container');
+            const matches = vocabData.filter(v => v.term.toLowerCase().includes(query) || v.def.toLowerCase().includes(query));
+            container.innerHTML = matches.map(v => `
+                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200/80 dark:border-slate-800 flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-xs sm:text-sm text-teal-700 dark:text-teal-300">${v.term}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-slate-500 shrink-0">${v.cat}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${v.def}</p>
+                </div>
+            `).join('') || '<p class="text-xs text-slate-400 text-center py-6">Geen begrippen gevonden.</p>';
+        }
+
+        // =========================================================================
+        // 6. STAP-VOOR-STAP AI-BEGELEIDE PROEFTOETS ENGINE
+        // =========================================================================
+        const testQuestions = [
+            { pool: 'part1', q: 'Wat zijn primaire geslachtskenmerken?', options: ['Kenmerken die ontstaan in de puberteit', 'Geslachtskenmerken die al vanaf de geboorte aanwezig zijn', 'Psychologische kenmerken van man en vrouw', 'De secundaire hormonen van de hypofyse'], ans: 1, exp: 'Primaire geslachtskenmerken (penis/teelballen of vagina/eierstokken) zijn al bij de geboorte aanwezig.' },
+            { pool: 'part1', q: 'Waaruit bestaat sperma?', options: ['Enkel uit zaadcellen uit de teelballen', 'Uit zaadcellen + vocht uit de zaadblaasjes en de prostaat', 'Uit zaadcellen + urine uit de blaas', 'Enkel uit vocht van de bijballen'], ans: 1, exp: 'Zaadcellen worden gevormd in de teelballen; zaadblaasjes en prostaat voegen vocht toe.' },
+            { pool: 'part1', q: 'Welke uitspraak over de eicel en zaadcel is CORRECT?', options: ['De zaadcel is veel groter dan de eicel.', 'De eicel bevat veel reservevoedsel in het cytoplasma en kan niet zelf bewegen.', 'De eicel heeft veel mitochondriën in haar zweepstaart.', 'De zaadcel is met het blote oog zichtbaar.'], ans: 1, exp: 'De eicel (0,1–0,2 mm) is de grootste cel van het lichaam en bevat veel reservevoedsel voor het embryo.' },
+            { pool: 'part1', q: 'Wat is het verschil tussen genderidentiteit en seksuele oriëntatie?', options: ['Genderidentiteit gaat over op wie je verliefd wordt; seksuele oriëntatie over je biologisch geslacht.', 'Genderidentiteit is hoe je je voelt (man/vrouw/non-binair); seksuele oriëntatie is op wie je verliefd wordt.', 'Er is geen verschil tussen beide begrippen.', 'Genderidentiteit wordt bepaald door je chromosomen.'], ans: 1, exp: 'Genderidentiteit = je psychologisch geslacht; seksuele oriëntatie = aantrekking (hetero, homo, bi, pan).' },
+            { pool: 'part1', q: 'Welk hormoon zorgt rond dag 14 van de cyclus voor de eisprong (ovulatie)?', options: ['Adrenaline', 'Testosteron', 'LH (luteïniserend hormoon)', 'Prolactine'], ans: 2, exp: 'Een sterke stijging (piek) van LH uit de hypofyse lokt de eisprong uit.' },
+            { pool: 'part1', q: 'Wat gebeurt er met het baarmoederslijmvlies als de eicel NIET bevrucht wordt?', options: ['Het blijft dik voor de volgende maand.', 'Het wordt afgestoten tijdens de menstruatie door een daling van oestrogeen en progesteron.', 'Het wordt omgezet in het geel lichaam.', 'Het groeit verder uit tot de placenta.'], ans: 1, exp: 'Zonder bevruchting sterft het geel lichaam af, dalen oestrogeen en progesteron en volgt de menstruatie.' },
+            { pool: 'part1', q: 'Waar vindt de bevruchting van de eicel normaal plaats?', options: ['In de baarmoederholte', 'In de vagina', 'In het begin van de eileider', 'In de eierstok'], ans: 2, exp: 'Na de eisprong vangt de eileider de eicel op; daar versmelten de kernen van zaadcel en eicel.' },
+            { pool: 'part1', q: 'Wat is de juiste chronologische volgorde na de bevruchting?', options: ['Zygote → blastula → morula → foetus → embryo', 'Zygote → morula → blastula → embryo → foetus', 'Morula → zygote → embryo → blastula → foetus', 'Embryo → foetus → morula → blastula'], ans: 1, exp: 'Bevruchte eicel (zygote) → 16-cellige morula (dag 4) → blastula (dag 5) → embryo (tot week 8) → foetus (week 9–40).' },
+            { pool: 'part1', q: 'Welke gebeurtenis hoort bij de UITDRIJVING tijdens de geboorte?', options: ['Het breken van de vruchtvliezen', 'De persweeën om de baby naar buiten te duwen', 'Het uitstoten van de placenta via naweeën', 'Het openen van de baarmoederhals'], ans: 1, exp: 'Ontsluiting = vliezen breken + opening baarmoederhals; Uitdrijving = persweeën + geboorte baby; Nageboorte = placenta.' },
+            { pool: 'part1', q: 'Hoe werkt hormonale anticonceptie (zoals de pil)?', options: ['Ze doodt zaadcellen met koper.', 'Ze houdt zaadcellen tegen met een rubberen barrière.', 'Ze zorgt voor een schijnzwangerschap (geen eisprong, taaie slijmprop, dun slijmvlies).', 'Ze verhoogt de productie van FSH en LH.'], ans: 2, exp: 'Door oestrogeen en progesteron denkt het lichaam dat het zwanger is en rijpt er geen eicel.' },
+            { pool: 'part1', q: 'Waarom veranderen de seksuele gevoelens van een man NIET na een sterilisatie?', options: ['Omdat de zaadleiders weer aangroeien', 'Omdat testosteron nog steeds via het bloed wordt vervoerd', 'Omdat er nog zaadcellen in het sperma zitten', 'Omdat de prostaat testosteron aanmaakt'], ans: 1, exp: 'Hormonen zoals testosteron worden via de bloedbaan vervoerd, niet via de doorgesneden zaadleiders.' },
+            { pool: 'part1', q: 'Wat is het verschil tussen IVF en KI (kunstmatige inseminatie)?', options: ['Bij IVF gebeurt de bevruchting buiten het lichaam; bij KI worden zaadcellen in de baarmoeder gebracht.', 'IVF is enkel met donorzaad; KI enkel met eigen zaadcellen.', 'Bij KI groeit de baby buiten de baarmoeder.', 'Er is geen verschil.'], ans: 0, exp: 'IVF = in-vitrofertilisatie (in petriplaatje); KI = zaadcellen inspuiten in de baarmoeder.' },
+            { pool: 'part1', q: 'Welke anticonceptiemethode is het MINST betrouwbaar?', options: ['Hormoonspiraal', 'De anticonceptiepil', 'Coïtus interruptus (terugtrekken)', 'Sterilisatie'], ans: 2, exp: 'Voorvocht kan al zaadcellen bevatten, waardoor coïtus interruptus een zeer hoog risico op zwangerschap geeft.' },
+            { pool: 'part1', q: 'Vanaf welke zwangerschapsweek is een foetus medisch gezien levensvatbaar?', options: ['8 weken', '12 weken', '24 weken', '40 weken'], ans: 2, exp: 'Vanaf 24 weken is een foetus levensvatbaar; na 40 weken is de baby volledig volgroeid.' },
+            { pool: 'part1', q: 'Wat zijn stamcellen?', options: ['Cellen die enkel in de huid voorkomen', 'Niet-gespecialiseerde cellen die nog kunnen uitgroeien tot verschillende celtypes', 'Dode cellen die afgestoten worden', 'Cellen die enkel hormonen produceren'], ans: 1, exp: 'Stamcellen (bv. in blastula of beenmerg) hebben nog geen vaste functie en kunnen verschillende weefsels vormen.' },
+            { pool: 'part2', q: 'Welk voedingsmiddel mag een zwangere vrouw ZONDER risico eten?', options: ['Een broodje préparé (rauw vlees)', 'Verse sushi met rauwe zalm', 'Een goed doorbakken steak', 'Een zachtgekookt spiegelei'], ans: 2, exp: 'Goed doorbakken vlees doodt ziekteverwekkers zoals toxoplasmose en listeria.' },
+            { pool: 'part2', q: 'Onder welke categorie schadelijke factoren valt toxoplasmose tijdens de zwangerschap?', options: ['Gezondheidsgedrag', 'Factoren uit het leefmilieu', 'Impact van besmettingen (ziekteverwekkers)', 'Erfelijke afwijkingen'], ans: 2, exp: 'Toxoplasmose wordt veroorzaakt door een parasiet (ziekteverwekker).' },
+            { pool: 'part2', q: 'Welk effect heeft roken op de zaadcellen van een man?', options: ['Meer zaadcellen en snellere beweging', 'Minder zaadcellen, meer misvormde zaadcellen en minder beweeglijkheid', 'Geen enkel effect', 'Enkel een effect na de geboorte'], ans: 1, exp: 'Tabaksrook schaadt het erfelijk materiaal en vermindert aantal, vorm en beweeglijkheid van zaadcellen.' },
+            { pool: 'part2', q: 'Welke uitspraak over soa\'s is CORRECT?', options: ['De anticonceptiepil beschermt tegen chlamydia en hiv.', 'Enkel het condoom beschermt bij correct gebruik tegen zowel zwangerschap als soa\'s.', 'Soa\'s geven altijd onmiddellijk duidelijke klachten.', 'Schaamluis kun je enkel oplopen via bloedcontact.'], ans: 1, exp: 'Hormonale anticonceptie beschermt niet tegen ziekteverwekkers; enkel een barrière (condoom) doet dat.' },
+            { pool: 'part2', q: 'Waarom wordt het HPV-vaccin in het eerste jaar secundair aangeboden aan jongens én meisjes?', options: ['Omdat het beschermt tegen hiv', 'Omdat ook jongens het virus kunnen doorgeven dat baarmoederhalskanker veroorzaakt', 'Omdat het verplicht is voor iedereen boven 18 jaar', 'Omdat het werkt tegen bacteriële infecties'], ans: 1, exp: 'Vaccineren vóór het eerste seksueel contact beschermt tegen het humaan papillomavirus.' },
+            { pool: 'part2', q: 'Wat betekent de afkorting "THT" op een voedingsetiket?', options: ['Te houden tot (nooit meer gebruiken na die datum)', 'Ten minste houdbaar tot (kwaliteitsgarantie; daarna vaak nog eetbaar na kijken/ruiken/proeven)', 'Totaal hoeveelheid transvetten', 'Toegestane hoeveelheid toegevoegd zout'], ans: 1, exp: 'THT = ten minste houdbaar tot (bv. op pasta/koekjes), in tegenstelling tot TGT (te gebruiken tot) op vers vlees/vis.' },
+            { pool: 'part2', q: 'Op welk van deze producten staat verplicht een TGT-datum ("te gebruiken tot")?', options: ['Een pak droge spaghetti', 'Een pot chocopasta', 'Een pakje verse kipfilet', 'Een blikje frisdrank'], ans: 2, exp: 'Verse dierlijke producten zijn zeer bederfelijk en krijgen een strikte TGT-datum.' },
+            { pool: 'part2', q: 'Wat geeft de Nutri-Score (A tot E) weer?', options: ['Hoe milieuvriendelijk de verpakking is', 'Welke voedingsmiddelen binnen dezelfde productgroep gezonder zijn dan andere', 'Hoeveel calorieën er exact in 1 kg zitten', 'Of het product biologisch geteeld is'], ans: 1, exp: 'Nutri-Score vergelijkt producten binnen dezelfde categorie; Eco-Score meet duurzaamheid.' },
+            { pool: 'part2', q: 'Tot welke groep voedingsstoffen behoren eiwitten (proteïnen) en mineralen vooral?', options: ['Brandstoffen', 'Bouwstoffen', 'Enkel smaakstoffen', 'Macromoleculen zonder functie'], ans: 1, exp: 'Eiwitten, mineralen en water zijn de belangrijkste bouwstoffen voor cellen en weefsels.' },
+            { pool: 'part2', q: 'Welke twee groepen voedingsstoffen leveren energie als brandstof voor het lichaam?', options: ['Vitaminen en mineralen', 'Water en voedingsvezels', 'Koolhydraten (suikers) en vetten', 'Eiwitten en vitaminen'], ans: 2, exp: 'Suikers (koolhydraten) en vetten zijn de belangrijkste brandstoffen.' },
+            { pool: 'part2', q: 'Wat is hypovitaminose?', options: ['Een vergiftiging door te veel vitaminen', 'Een ziekteverschijnsel door een tekort aan een bepaalde vitamine (bv. scheurbuik)', 'Een allergie voor noten en lactose', 'Een te hoge bloedsuikerspiegel'], ans: 1, exp: 'Hypo = tekort (bv. scheurbuik door gebrek aan vitamine C); hyper = teveel.' },
+            { pool: 'part2', q: 'Wat drukt de "energetische waarde" op een voedingsetiket uit?', options: ['De prijs per 100 g', 'De hoeveelheid energie (in kJ of kcal) die 100 g of 100 ml van het product levert', 'Het percentage water in het product', 'De houdbaarheid in dagen'], ans: 1, exp: 'Energetische waarde = energie per 100 g of 100 ml, uitgedrukt in joule (J/kJ) of calorie (cal/kcal).' },
+            { pool: 'part2', q: 'Welke factoren bepalen de dagelijkse energiebehoefte van een persoon?', options: ['Enkel de haarkleur en bloedgroep', 'Leeftijd, geslacht (gender) en mate van lichamelijke activiteit', 'Enkel het aantal maaltijden per dag', 'De buitentemperatuur in de zomer'], ans: 1, exp: 'Leeftijd, geslacht en activiteitsgraad bepalen hoeveel kcal je per dag nodig hebt.' },
+            { pool: 'part2', q: 'Wat toon je aan in Onderzoek 1 door brandende pindanoten onder een bekerglas water te houden?', options: ['Dat pindanoten veel water bevatten', 'Dat chemische energie in voeding omgezet wordt in warmte (stijging watertemperatuur)', 'Dat pindanoten geen vetten bevatten', 'Dat water sneller kookt met zout'], ans: 1, exp: 'De temperatuurstijging van het water toont aan dat pindanoten energierijk zijn.' },
+            { pool: 'part2', q: 'Waarom moeten allergenen (zoals hazelnoten of gluten) vetgedrukt staan op een etiket?', options: ['Omdat dat de duurste ingrediënten zijn', 'Om mensen met een voedselallergie of -intolerantie te beschermen tegen gevaarlijke reacties', 'Omdat het verboden stoffen zijn', 'Omdat ze het meeste energie leveren'], ans: 1, exp: 'De 14 wettelijke allergenen moeten duidelijk opvallen op de ingrediëntenlijst.' }
+        ];
+
+        let activeTest = {
+            pool: 'all',
+            title: '',
+            questions: [],
+            idx: 0,
+            score: 0,
+            answered: false,
+            mistakes: [],
+            aiHistory: []
+        };
+
+        function startGuidedTest(pool) {
+            const titles = {
+                part1: 'Toets 1: Thema 1 H1 & H2',
+                part2: 'Toets 2: Thema 1 H3 & Thema 2',
+                all: 'Grote Synthesetoets (p. 1–60)'
+            };
+            const poolList = pool === 'all' ? [...testQuestions] : testQuestions.filter(q => q.pool === pool);
+            const selected = poolList.sort(() => Math.random() - 0.5).slice(0, pool === 'all' ? 25 : 15);
+
+            activeTest = {
+                pool,
+                title: titles[pool],
+                questions: selected,
+                idx: 0,
+                score: 0,
+                answered: false,
+                mistakes: [],
+                aiHistory: []
+            };
+
+            document.getElementById('test-selector').classList.add('hidden');
+            document.getElementById('test-arena').classList.remove('hidden');
+            document.getElementById('arena-title').textContent = activeTest.title;
+
+            // Reset AI-Toetscoach venster
+            const aiBox = document.getElementById('test-ai-messages');
+            aiBox.innerHTML = '';
+            appendTestAIMessage(
+                'assistant',
+                `Succes met **${activeTest.title}**! Ik kijk live met je mee. Maak je een foutje? Dan leg ik je hier meteen uit **waarom** het fout was zodat je het op de echte toets nooit meer vergeet!`,
+                'AI-Toetscoach'
+            );
+
+            renderCurrentTestQuestion();
+        }
+
+        function renderCurrentTestQuestion() {
+            const qObj = activeTest.questions[activeTest.idx];
+            const total = activeTest.questions.length;
+            activeTest.answered = false;
+
+            document.getElementById('arena-counter').textContent = `Vraag ${activeTest.idx + 1} van ${total}`;
+            document.getElementById('arena-score-pill').textContent = `Score: ${activeTest.score} / ${activeTest.idx}`;
+            document.getElementById('arena-progress').style.width = `${Math.round((activeTest.idx / total) * 100)}%`;
+
+            const fb = document.getElementById('arena-feedback-box');
+            fb.classList.add('hidden');
+            document.getElementById('arena-next-btn').classList.add('hidden');
+            document.getElementById('arena-hint-btn').classList.remove('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('arena-question-body').innerHTML = `
+                <h4 class="font-display font-bold text-base sm:text-xl leading-snug text-slate-900 dark:text-white">
+                    ${qObj.q}
+                </h4>
+                <div class="space-y-2.5 pt-1">
+                    ${qObj.options.map((opt, oIdx) => `
+                        <button id="opt-btn-${oIdx}" onclick="selectTestOption(${oIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/40 hover:border-teal-500 dark:hover:border-teal-400 hover:bg-teal-50/40 dark:hover:bg-teal-950/20 transition flex items-start gap-3 group">
+                            <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-xs font-extrabold flex items-center justify-center shrink-0 group-hover:border-teal-500 group-hover:text-teal-600 transition">${letters[oIdx]}</span>
+                            <span class="text-xs sm:text-sm font-medium pt-0.5 leading-relaxed">${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function selectTestOption(choiceIdx) {
+            if (activeTest.answered) return;
+            activeTest.answered = true;
+
+            const qObj = activeTest.questions[activeTest.idx];
+            const isCorrect = choiceIdx === qObj.ans;
+
+            // Vergrendel alle knoppen en kleur juist/fout
+            qObj.options.forEach((_, i) => {
+                const btn = document.getElementById(`opt-btn-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-teal-500', 'hover:bg-teal-50/40');
+                if (i === qObj.ans) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+                } else if (i === choiceIdx && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            if (isCorrect) activeTest.score++;
+            else activeTest.mistakes.push({ q: qObj.q, chosen: qObj.options[choiceIdx], correct: qObj.options[qObj.ans] });
+
+            document.getElementById('arena-score-pill').textContent = `Score: ${activeTest.score} / ${activeTest.idx + 1}`;
+            document.getElementById('arena-hint-btn').classList.add('hidden');
+
+            const nextBtn = document.getElementById('arena-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = activeTest.idx + 1 === activeTest.questions.length ? 'Bekijk eindresultaat' : 'Volgende vraag';
+
+            const fb = document.getElementById('arena-feedback-box');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2';
+                fb.innerHTML = `
+                    <div><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i><strong>Helemaal juist!</strong> ${qObj.exp}</div>
+                    <button onclick="askAIExtraExplanation()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800 hover:opacity-90">
+                        <i class="fa-solid fa-sparkles mr-1"></i> Meer uitleg van AI
+                    </button>
+                `;
+            } else {
+                fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200 border border-rose-200 dark:border-rose-800/60';
+                fb.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-xmark text-rose-500"></i>
+                        <span>Oeps, dat klopt niet helemaal — de AI-Coach legt het je nu rechts uit!</span>
+                    </div>
+                    <p class="text-xs opacity-90">Juiste antwoord: <strong>${qObj.options[qObj.ans]}</strong></p>
+                `;
+
+                // ROEP AUTOMATISCH DE GRATIS AI-COACH AAN BIJ EEN FOUT ANTWOORD!
+                await triggerAIWrongAnswerExplanation(qObj, choiceIdx);
+            }
+        }
+
+        async function triggerAIWrongAnswerExplanation(qObj, choiceIdx) {
+            const statusEl = document.getElementById('test-ai-status');
+            statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> AI schrijft uitleg...';
+
+            const loader = appendTestAILoading();
+            const prompt = `De leerling kreeg deze meerkeuzevraag uit MacroScoop 5:
+Vraag: "${qObj.q}"
+De leerling koos FOUT: "${qObj.options[choiceIdx]}"
+Het JUISTE antwoord is: "${qObj.options[qObj.ans]}"
+Korte achtergrond: "${qObj.exp}"
+
+Leg vriendelijk en helder in het Nederlands uit:
+1) Waarom het gekozen antwoord ("${qObj.options[choiceIdx]}") niet klopt.
+2) Waarom "${qObj.options[qObj.ans]}" wel juist is.
+3) Geef 1 heel kort ezelsbruggetje.`;
+
+            activeTest.aiHistory.push({ role: 'user', content: prompt });
+            const reply = await askFreeAI(activeTest.aiHistory.slice(-6), {
+                type: 'wrong_answer',
+                chosen: qObj.options[choiceIdx],
+                correct: qObj.options[qObj.ans],
+                exp: qObj.exp
+            });
+            activeTest.aiHistory.push({ role: 'assistant', content: reply.text });
+
+            loader.remove();
+            appendTestAIMessage('assistant', reply.text, reply.provider);
+            statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Klaar voor je vragen';
+        }
+
+        async function askAIForHint() {
+            const qObj = activeTest.questions[activeTest.idx];
+            const btn = document.getElementById('arena-hint-btn');
+            btn.disabled = true;
+
+            const loader = appendTestAILoading();
+            const prompt = `Geef een korte hint (ZONDER het letterlijke antwoord weg te geven!) voor deze vraag uit MacroScoop 5: "${qObj.q}"`;
+            const reply = await askFreeAI([{ role: 'user', content: prompt }], { type: 'hint' });
+
+            loader.remove();
+            appendTestAIMessage('assistant', `💡 **Hint bij vraag ${activeTest.idx + 1}:**\n${reply.text}`, reply.provider);
+            btn.disabled = false;
+        }
+
+        async function askAIExtraExplanation() {
+            const qObj = activeTest.questions[activeTest.idx];
+            const loader = appendTestAILoading();
+            const prompt = `De leerling had vraag "${qObj.q}" juist ("${qObj.options[qObj.ans]}"), maar wil nog wat extra verdieping of een leuk weetje uit MacroScoop 5. Geef 3 korte zinnen.`;
+            const reply = await askFreeAI([{ role: 'user', content: prompt }]);
+            loader.remove();
+            appendTestAIMessage('assistant', reply.text, reply.provider);
+        }
+
+        async function handleTestAIChatSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('test-ai-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+
+            appendTestAIMessage('user', text);
+            const loader = appendTestAILoading();
+
+            const currentQ = activeTest.questions[activeTest.idx];
+            const contextPrompt = currentQ
+                ? `(Context: de leerling is bezig met de vraag "${currentQ.q}")\nVraag van de leerling: ${text}`
+                : text;
+
+            activeTest.aiHistory.push({ role: 'user', content: contextPrompt });
+            const reply = await askFreeAI(activeTest.aiHistory.slice(-8));
+            activeTest.aiHistory.push({ role: 'assistant', content: reply.text });
+
+            loader.remove();
+            appendTestAIMessage('assistant', reply.text, reply.provider);
+        }
+
+        function appendTestAIMessage(role, text, providerLabel = '') {
+            const box = document.getElementById('test-ai-messages');
+            const div = document.createElement('div');
+            if (role === 'user') {
+                div.className = 'ml-8 p-3 rounded-2xl rounded-br-sm bg-teal-600 text-white font-medium leading-relaxed';
+                div.textContent = text;
+            } else {
+                div.className = 'mr-4 p-3.5 rounded-2xl rounded-bl-sm bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 leading-relaxed shadow-xs';
+                div.innerHTML = `<p>${formatAIText(text)}</p>${providerLabel ? `<div class="text-[10px] text-slate-400 mt-1.5"><i class="fa-solid fa-sparkles text-teal-500 mr-1"></i>${providerLabel}</div>` : ''}`;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendTestAILoading() {
+            const box = document.getElementById('test-ai-messages');
+            const div = document.createElement('div');
+            div.className = 'mr-8 p-3.5 rounded-2xl rounded-bl-sm bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center gap-1.5 w-fit';
+            div.innerHTML = '<span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span><span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span><span class="ai-dot w-2 h-2 rounded-full bg-teal-500"></span>';
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return div;
+        }
+
+        function nextTestQuestion() {
+            activeTest.idx++;
+            if (activeTest.idx >= activeTest.questions.length) {
+                showTestSummary();
+            } else {
+                renderCurrentTestQuestion();
+            }
+        }
+
+        async function showTestSummary() {
+            const total = activeTest.questions.length;
+            const score = activeTest.score;
+            const onTwenty = Math.round((score / total) * 20 * 10) / 10;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('arena-progress').style.width = '100%';
+            document.getElementById('arena-counter').textContent = 'Toets voltooid!';
+            document.getElementById('arena-feedback-box').classList.add('hidden');
+            document.getElementById('arena-footer').classList.add('hidden');
+
+            document.getElementById('arena-question-body').innerHTML = `
+                <div class="text-center py-4 space-y-4">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-teal-500 to-emerald-500 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-teal-500/25">
+                        ${onTwenty}
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-2xl">Eindscore: ${onTwenty} / 20 (${pct}%)</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Je had <strong>${score}</strong> van de <strong>${total}</strong> vragen juist!</p>
+                    </div>
+                    ${activeTest.mistakes.length > 0 ? `
+                        <div class="text-left p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700 space-y-2 max-h-60 overflow-y-auto custom-scroll">
+                            <p class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Herhaal deze foutjes nog even:</p>
+                            ${activeTest.mistakes.map(m => `
+                                <div class="text-xs pb-2 border-b border-stone-200 dark:border-slate-700 last:border-0">
+                                    <p class="font-semibold">${m.q}</p>
+                                    <p class="text-emerald-600 dark:text-emerald-400">✓ ${m.correct}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `<p class="text-sm font-bold text-emerald-600 dark:text-emerald-400">Foutloos! Je bent helemaal klaar voor de toets!</p>`}
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="startGuidedTest('${activeTest.pool}')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition">
+                            Opnieuw maken
+                        </button>
+                        <button onclick="exitTest()" class="px-5 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 font-bold text-sm transition">
+                            Andere toets kiezen
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Vraag AI om een kort persoonlijk studieadvies op basis van de score & fouten
+            const loader = appendTestAILoading();
+            const mistakeList = activeTest.mistakes.map(m => m.q).slice(0, 4).join('; ');
+            const summaryPrompt = `De leerling haalde ${onTwenty}/20 (${score}/${total}) op "${activeTest.title}". ${mistakeList ? 'Fouten zaten bij: ' + mistakeList : 'Alles was foutloos!'} Geef een motiverend, kort persoonlijk studieadvies van max 3 zinnen.`;
+            const reply = await askFreeAI([{ role: 'user', content: summaryPrompt }]);
+            loader.remove();
+            appendTestAIMessage('assistant', `🎓 **Persoonlijk AI-Rapport:**\n${reply.text}`, reply.provider);
+        }
+
+        function exitTest() {
+            document.getElementById('test-arena').classList.add('hidden');
+            document.getElementById('test-selector').classList.remove('hidden');
+            document.getElementById('arena-footer').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 7. PDF-EXPORT (VOLLEDIGE SAMENVATTING p. 1 - 60)
+        // =========================================================================
+        async function downloadStudyPDF() {
+            if (typeof html2pdf === 'undefined') {
+                showToast('PDF-bibliotheek wordt geladen, probeer zo opnieuw.', 'info');
+                return;
+            }
+            const btn = document.getElementById('pdf-download-btn');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            showToast('PDF-samenvatting (p. 1–60) wordt aangemaakt...', 'info');
+
+            const pdfWrapper = document.createElement('div');
+            pdfWrapper.style.cssText = 'width:760px;padding:24px;background:#ffffff;color:#1e293b;font-family:Inter,sans-serif;';
+            pdfWrapper.innerHTML = `
+                <div style="border-bottom:2px solid #0d9488;padding-bottom:12px;margin-bottom:20px;">
+                    <h1 style="font-size:22px;font-weight:800;color:#0f172a;margin:0;">MacroScoop 5 — Samenvatting Natuurwetenschappen</h1>
+                    <p style="font-size:12px;color:#64748b;margin:4px 0 0 0;">Pagina 1 t.e.m. 60 • Thema 1 (Voortplanting) & Thema 2 H1.1 (Voedingsetiket & Energie)</p>
+                </div>
+            `;
+
+            ['chap-t1h1', 'chap-t1h2', 'chap-t1h3', 'chap-t2h1'].forEach(id => {
+                const sec = document.getElementById(id);
+                if (!sec) return;
+                const clone = sec.cloneNode(true);
+                clone.classList.remove('hidden');
+                clone.style.display = 'block';
+                clone.style.marginBottom = '24px';
+                clone.querySelectorAll('[id^="exercises-"], button').forEach(el => el.remove());
+                pdfWrapper.appendChild(clone);
+            });
+
+            const vocabDiv = document.createElement('div');
+            vocabDiv.style.marginTop = '16px';
+            vocabDiv.innerHTML = `
+                <h2 style="font-size:16px;font-weight:700;color:#0d9488;margin-bottom:8px;">Begrippenlijst (p. 1 – 60)</h2>
+                <table style="width:100%;border-collapse:collapse;font-size:11px;">
+                    <thead>
+                        <tr style="background:#f1f5f9;text-align:left;">
+                            <th style="padding:6px;border:1px solid #cbd5e1;">Onderdeel</th>
+                            <th style="padding:6px;border:1px solid #cbd5e1;">Begrip</th>
+                            <th style="padding:6px;border:1px solid #cbd5e1;">Definitie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${vocabData.map(v => `
+                            <tr>
+                                <td style="padding:5px 6px;border:1px solid #e2e8f0;font-weight:600;">${v.cat}</td>
+                                <td style="padding:5px 6px;border:1px solid #e2e8f0;font-weight:700;color:#0f766e;">${v.term}</td>
+                                <td style="padding:5px 6px;border:1px solid #e2e8f0;">${v.def}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            pdfWrapper.appendChild(vocabDiv);
+
+            // Forceer lichte achtergrond voor de PDF-export
+            pdfWrapper.querySelectorAll('*').forEach(el => {
+                if (el.classList.contains('bg-white') || el.classList.contains('dark:bg-slate-900')) {
+                    el.style.backgroundColor = '#ffffff';
+                    el.style.borderColor = '#cbd5e1';
+                    el.style.color = '#1e293b';
+                }
+            });
+
+            const host = document.createElement('div');
+            host.style.cssText = 'position:fixed;left:-9999px;top:0;';
+            host.appendChild(pdfWrapper);
+            document.body.appendChild(host);
+
+            try {
+                await html2pdf().set({
+                    margin: [10, 10, 10, 10],
+                    filename: 'MacroScoop_5_Samenvatting_p1-60.pdf',
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                }).from(pdfWrapper).save();
+                showToast('PDF succesvol gedownload!');
+            } catch (err) {
+                console.error(err);
+                showToast('Kon de PDF niet aanmaken.', 'info');
+            } finally {
+                document.body.removeChild(host);
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        }
+
+        // =========================================================================
+        // 8. VOORTGANG & INITIALISATIE
+        // =========================================================================
+        function updateProgressUI() {
+            const totalGroups = Object.values(chapterExercises).flat().length;
+            const doneCount = Object.keys(completedExercises).length;
+            const pct = Math.min(100, Math.round((doneCount / totalGroups) * 100));
+            document.getElementById('top-progress-text').textContent = `${pct}% klaar`;
+            document.getElementById('dash-progress-pct').textContent = `${pct}%`;
+            document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderExercisesForChapter('t1h1');
+            renderExercisesForChapter('t1h2');
+            renderExercisesForChapter('t1h3');
+            renderExercisesForChapter('t2h1');
+            updateFlashcardUI();
+            filterVocabTable();
+            updateProgressUI();
+            navigate('dashboard');
+            selectChapter('t1h1');
+        });
+    </script>
+</body>
+</html>
